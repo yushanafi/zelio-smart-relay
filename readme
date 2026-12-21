@@ -1,0 +1,62 @@
+# Panduan Interaktif Smart Relay Zelio Logic (PWA)
+
+Aplikasi web interaktif berbasis **HTML tunggal (*single-file*)** dan **Progressive Web App (PWA)** sebagai media pembelajaran otomasi industri mengenai **Smart Relay Zelio Logic (SR2 / SR3)** dari Schneider Electric. Dilengkapi dengan simulator **Ladder Diagram (LD)** dinamis serta simulasi **Mesin Pengaduk Karet 3 Fasa** lengkap dengan visual box panel listrik.
+
+---
+
+## ✨ Fitur Utama
+
+- **Pengenalan & Ilustrasi Perangkat**: Penjelasan dasar Smart Relay Zelio vs sistem konvensional, lengkap dengan ilustrasi vektor SVG **Zelio Logic SR2 B121FU** pada rel DIN.
+- **Spesifikasi Teknis & Instalasi**: Tabel perbandingan tipe *Compact* (**SR2**) dan *Modular* (**SR3**), serta panduan instalasi software **Zelio Soft 2**.
+- **Referensi Ikon Toolbar LD**: Replika toolbar *Ladder Diagram* Zelio Soft 2 (`I`, `Z`, `M`, `Q`, `T`, `C`, `V`, `Clock`, `TEXT`, `L`, dll.) beserta penjelasan fungsinya.
+- **Simulator Ladder Diagram Dinamis**: Setiap kontak input, jalur kabel, dan koil output bereaksi secara *real-time* (berubah warna merah saat dialiri arus) layaknya mode simulasi di Zelio Soft 2.
+- **Progressive Web App (PWA)**: Mendukung instalasi langsung ke layar utama (*Home Screen*) di HP Android/iOS maupun desktop saat di-host melalui HTTPS.
+
+---
+
+## 🧪 Daftar Program Simulasi Interaktif
+
+1. **Program 1A — Logika AND (Rangkaian Seri)**: Lampu `Q1` menyala hanya jika `I1` dan `I2` aktif bersamaan.
+2. **Program 1B — Logika OR (Rangkaian Paralel)**: Lampu `Q1` menyala jika `I1` atau `I2` aktif.
+3. **Program 2 — Latching Coil (*Self-Holding*)**: Rangkaian pengunci Start (`I1`) / Stop (`I2`) menggunakan kontak bantu `q1`.
+4. **Program 3 — Interlocking (Saling Mengunci)**: Pengaman silang menggunakan kontak NC `q1` dan `q2` agar dua output tidak aktif bersamaan.
+5. **Program 4 — Kendali Motor DOL**: Simulasi Start (`I1`), Stop (`I2`), dan Emergency Stop (`I3`).
+6. **Program 5 — Forward Reverse Motor (Manual & Auto)**: Kendali putar kanan (`Q1`) / kiri (`Q2`) dengan limit switch `LS1` (`I3`) dan `LS2` (`I4`).
+7. **Program 6 — Sistem Kendali Mesin Pengaduk Karet 3 Fasa**:
+   - **Tampilan Box Panel Listrik**: Dilengkapi pilot lamp `R-S-T`, lampu indikator `H1` (FWD), `H2` (OL/EMG), `H3` (REV), tombol Emergency (`S-42`), selector switch `S-40` (Manual/Auto), serta push button `S-41` (KT), `S-43` (KI), dan `S-44` (AUTO).
+   - **Visualisasi Mesin Tampak Depan**: Lengkap dengan rol pengaduk, motor 3 fasa, `LS1` (Batas Kanan), dan `LS2` (Batas Kiri).
+   - **Logika *Resume* Mode Manual**: Jika terjadi *Emergency* atau *Overload* pada mode Manual, motor akan melanjutkan arah putaran terakhir setelah gangguan dinormalkan.
+   - **Timer Tunda Mode Auto**: Saat `LS1` atau `LS2` tersentuh pada mode Auto, motor berhenti sejenak dan menampilkan **countdown timer visual** (durasi dapat diatur) sebelum berbalik arah.
+   - **Sub-Menu Pengalamatan I/O (`SR3B261FU`)**: Tabel lengkap alamat Input (`I1–IA`) dan Output (`Q1–Q5`) beserta keterangan terminal cadangan.
+
+---
+
+## 🚀 Cara Menggunakan & Menjalankan
+
+### 1. Menjalankan Secara Lokal
+1. Unduh atau salin file **`index.html`** (atau `zelio-smart-relay.html`).
+2. Klik dua kali file tersebut untuk langsung membukanya di browser modern (Chrome, Edge, Firefox, atau Safari).
+3. Tidak memerlukan instalasi server, Node.js, maupun build tools tambahan.
+
+### 2. Publikasi ke GitHub Pages (Agar PWA Aktif)
+1. Pastikan file HTML utama di repository diberi nama **`index.html`**.
+2. Buka **Settings** → **Pages** pada repository GitHub Anda.
+3. Pada bagian **Branch**, pilih **`main`** dan folder **`/ (root)`**, lalu klik **Save**.
+4. Akses link HTTPS yang dihasilkan (`https://<username>.github.io/<nama-repo>/`).
+
+---
+
+## 🛠️ Teknologi yang Digunakan
+
+- **HTML5 & JavaScript (Vanilla ES6)** — Logika simulasi Ladder Diagram & state mesin pengaduk karet.
+- **Tailwind CSS (CDN)** — Antarmuka responsif dan modern.
+- **Lucide Icons (CDN)** — Ikon antarmuka bersih.
+- **Inline SVG** — Ilustrasi perangkat Smart Relay, Ladder Diagram dinamis, dan mesin pengaduk karet.
+- **Web App Manifest & Service Worker Dinamis** — Dukungan instalasi PWA dalam satu file tunggal.
+
+---
+
+## 📄 Catatan & Lisensi
+
+Proyek ini dibuat sebagai media pembelajaran **Teknik Instalasi Tenaga Listrik / Otomasi Industri**.  
+*Zelio Logic* dan *Zelio Soft 2* adalah merek dagang milik **Schneider Electric**.
