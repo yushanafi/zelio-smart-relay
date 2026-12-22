@@ -2097,207 +2097,146 @@
                         </div>
                     </div>
                 </div>
-            </div>
-        </section>
 
-        <!-- Bagian 4: Spesifikasi Teknis -->
-        <section id="spesifikasi" class="scroll-mt-24">
-            <div class="max-w-3xl mb-10">
-                <span class="text-zelio-green font-semibold text-sm tracking-wider uppercase">Detail Teknis</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Spesifikasi Smart Relay Zelio (SR2 / SR3)</h2>
-            </div>
-
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-                <!-- Tab Navigasi Tipe -->
-                <div class="flex border-b border-slate-200 px-4 sm:px-6 bg-slate-50">
-                    <button onclick="switchSpecTab('compact')" id="tab-compact" class="px-4 py-3.5 text-sm font-medium tab-active transition-colors">
-                        Tipe Compact (SR2)
-                    </button>
-                    <button onclick="switchSpecTab('modular')" id="tab-modular" class="px-4 py-3.5 text-sm font-medium text-slate-600 hover:text-zelio-green transition-colors">
-                        Tipe Modular (SR3)
-                    </button>
-                </div>
-
-                <!-- Konten Tabel Compact -->
-                <div id="content-compact" class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-50/70 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                                <th class="py-3.5 px-6 font-semibold w-1/3">Parameter</th>
-                                <th class="py-3.5 px-6 font-semibold">Keterangan / Spesifikasi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Catu Daya (Power Supply)</td>
-                                <td class="py-3.5 px-6">12V DC, 24V DC, 24V AC, atau 100–240V AC (50/60 Hz)</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Jumlah I/O</td>
-                                <td class="py-3.5 px-6">10, 12, atau 20 I/O (Tidak dapat ditambah modul ekspansi)</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Jenis Input</td>
-                                <td class="py-3.5 px-6">Digital Input & Input Analog 0–10V DC (khusus tipe catu daya DC)</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Jenis Output</td>
-                                <td class="py-3.5 px-6">Relay (maks. 8A) atau Transistor (khusus tipe tertentu)</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Bahasa Pemrograman</td>
-                                <td class="py-3.5 px-6">Ladder Diagram (LD) & Function Block Diagram (FBD)</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Pemasangan & Proteksi</td>
-                                <td class="py-3.5 px-6">DIN Rail / Panel Mounting, IP20 (terminal) / IP40 (panel depan)</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <!-- Konten Tabel Modular -->
-                <div id="content-modular" class="hidden overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="bg-slate-50/70 border-b border-slate-200 text-xs uppercase tracking-wider text-slate-500">
-                                <th class="py-3.5 px-6 font-semibold w-1/3">Parameter</th>
-                                <th class="py-3.5 px-6 font-semibold">Keterangan / Spesifikasi</th>
-                            </tr>
-                        </thead>
-                        <tbody class="divide-y divide-slate-200 text-sm text-slate-700">
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Catu Daya (Power Supply)</td>
-                                <td class="py-3.5 px-6">24V DC, 24V AC, atau 100–240V AC (50/60 Hz)</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Jumlah I/O</td>
-                                <td class="py-3.5 px-6">Dasar 10 atau 26 I/O, <strong>dapat diperluas hingga 40 I/O</strong></td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Ekspansi & Komunikasi</td>
-                                <td class="py-3.5 px-6">Mendukung modul I/O tambahan, modul Analog, Modbus RTU, & Ethernet</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Jenis Output</td>
-                                <td class="py-3.5 px-6">Relay (8A) atau Static/Transistor</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Bahasa Pemrograman</td>
-                                <td class="py-3.5 px-6">Ladder Diagram (LD) & Function Block Diagram (FBD)</td>
-                            </tr>
-                            <tr class="hover:bg-slate-50">
-                                <td class="py-3.5 px-6 font-medium text-slate-900">Memori & Backup</td>
-                                <td class="py-3.5 px-6">EEPROM internal + baterai backup RTC hingga ~10 tahun</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
-
-        <!-- Bagian 5: Cara Instalasi Zelio Soft 2 -->
-        <section id="instalasi" class="scroll-mt-24">
-            <div class="max-w-3xl mb-10">
-                <span class="text-zelio-green font-semibold text-sm tracking-wider uppercase">Panduan Software</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Cara Instalasi Program Zelio Soft 2</h2>
-                <p class="text-slate-600 mt-2">Zelio Soft 2 adalah perangkat lunak resmi gratis dari Schneider Electric untuk membuat, mensimulasikan, dan mengunggah program ke Smart Relay Zelio.</p>
-            </div>
-
-            <div class="grid lg:grid-cols-3 gap-8">
-                <!-- Daftar Langkah -->
-                <div class="lg:col-span-2 space-y-4">
-                    <!-- Step 1 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 flex space-x-4 items-start">
-                        <div class="w-9 h-9 rounded-full bg-zelio-green text-white font-bold flex items-center justify-center shrink-0">1</div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg">Unduh Installer Resmi</h3>
-                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Kunjungi situs resmi Schneider Electric (se.com) dan cari <strong>"Zelio Soft 2"</strong>. Unduh versi terbaru yang kompatibel dengan sistem operasi Windows Anda.
-                            </p>
-                        </div>
+                <!-- Program 7: Sistem Pencampur Cat (Kisi-Kisi LKS Industrial Control Purworejo 2026) -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="bg-slate-800 px-6 py-4 text-white flex flex-wrap justify-between items-center gap-2">
+                        <h3 class="font-bold text-lg">Program 7: Sistem Pencampur Cat (Rasio 2:3)</h3>
+                        <span class="text-xs bg-violet-600 px-2.5 py-1 rounded-full font-semibold">Kisi-Kisi LKS Purworejo 2026</span>
                     </div>
+                    <div class="p-6 space-y-6">
+                        <div class="grid lg:grid-cols-12 gap-6 items-start">
+                            <!-- Visualisasi Tangki Pencampur Cat (SVG) -->
+                            <div class="lg:col-span-6 bg-slate-100 border border-slate-300 rounded-2xl p-4 shadow-inner">
+                                <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+                                    <span class="text-xs font-bold uppercase tracking-wider text-slate-600">Visualisasi Tangki Pencampur (Maks. 30 L)</span>
+                                    <span id="p7-status" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-200 border border-slate-600">STANDBY</span>
+                                </div>
+                                <svg viewBox="0 0 380 280" class="w-full max-w-md mx-auto h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <!-- Keran A (Kiri) -->
+                                    <g>
+                                        <text x="42" y="54" font-family="sans-serif" font-size="18" font-weight="bold" fill="#0284c7" text-anchor="middle">A</text>
+                                        <rect x="60" y="42" width="44" height="10" rx="3" fill="#64748b"/>
+                                        <rect x="94" y="48" width="10" height="18" rx="2" fill="#475569"/>
+                                        <rect x="74" y="34" width="16" height="6" rx="2" fill="#0284c7"/>
+                                        <circle id="p7-drop-a" cx="99" cy="78" r="5" fill="#38bdf8" opacity="0" class="transition-opacity duration-150"/>
+                                    </g>
+                                    <!-- Keran B (Kanan) -->
+                                    <g>
+                                        <text x="338" y="54" font-family="sans-serif" font-size="18" font-weight="bold" fill="#d97706" text-anchor="middle">B</text>
+                                        <rect x="276" y="42" width="44" height="10" rx="3" fill="#64748b"/>
+                                        <rect x="276" y="48" width="10" height="18" rx="2" fill="#475569"/>
+                                        <rect x="290" y="34" width="16" height="6" rx="2" fill="#d97706"/>
+                                        <circle id="p7-drop-b" cx="281" cy="78" r="5" fill="#fbbf24" opacity="0" class="transition-opacity duration-150"/>
+                                    </g>
+                                    <!-- Motor Pengaduk M 3~ -->
+                                    <rect x="160" y="14" width="60" height="44" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+                                    <text x="190" y="41" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">M 3~</text>
+                                    <!-- Poros Pengaduk -->
+                                    <line x1="190" y1="58" x2="190" y2="188" stroke="#334155" stroke-width="6"/>
+                                    <!-- Tangki Utama (Trapesium) -->
+                                    <clipPath id="p7-tank-clip">
+                                        <polygon points="82,88 298,88 262,248 118,248"/>
+                                    </clipPath>
+                                    <!-- Isi Cairan Dinamis -->
+                                    <rect id="p7-liquid" x="80" y="248" width="220" height="0" fill="#8b5cf6" opacity="0.85" clip-path="url(#p7-tank-clip)" style="transition: y 0.3s ease, height 0.3s ease, fill 0.3s ease;"/>
+                                    <!-- Bodi Tangki -->
+                                    <polygon points="82,88 298,88 262,248 118,248" fill="none" stroke="#1e293b" stroke-width="5"/>
+                                    <text x="190" y="128" font-family="sans-serif" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="middle" opacity="0.85">PECAMPUR</text>
+                                    <!-- Baling-baling Pengaduk -->
+                                    <g id="p7-blade">
+                                        <polygon points="190,188 164,174 164,202" fill="#1e293b"/>
+                                        <polygon points="190,188 216,174 216,202" fill="#1e293b"/>
+                                    </g>
+                                    <!-- Panah Arah Putar Kiri / Kanan -->
+                                    <path id="p7-arr-left" d="M 148 188 A 42 42 0 0 0 164 220" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round" opacity="0.15"/>
+                                    <path id="p7-arr-right" d="M 232 188 A 42 42 0 0 1 216 220" fill="none" stroke="#3b82f6" stroke-width="4" stroke-linecap="round" opacity="0.15"/>
+                                    <!-- Keran OUT (Kanan Bawah) -->
+                                    <g>
+                                        <rect x="266" y="218" width="38" height="10" rx="3" fill="#64748b"/>
+                                        <rect x="294" y="224" width="10" height="16" rx="2" fill="#475569"/>
+                                        <rect x="278" y="210" width="14" height="6" rx="2" fill="#10b981"/>
+                                        <text x="334" y="230" font-family="sans-serif" font-size="14" font-weight="bold" fill="#059669" text-anchor="middle">OUT</text>
+                                    </g>
+                                </svg>
+                            </div>
 
-                    <!-- Step 2 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 flex space-x-4 items-start">
-                        <div class="w-9 h-9 rounded-full bg-zelio-green text-white font-bold flex items-center justify-center shrink-0">2</div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg">Ekstrak & Jalankan Setup</h3>
-                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Jika file berbentuk <code>.zip</code>, ekstrak terlebih dahulu. Klik kanan pada file <code>setup.exe</code> lalu pilih <strong>Run as Administrator</strong> agar instalasi driver kabel USB berjalan lancar.
-                            </p>
+                            <!-- Panel Kontrol & Indikator Program 7 -->
+                            <div class="lg:col-span-6 space-y-4">
+                                <!-- Indikator Angka Liter & Rasio -->
+                                <div class="grid grid-cols-3 gap-3 text-center">
+                                    <div class="bg-sky-50 border border-sky-200 rounded-xl p-3">
+                                        <span class="text-[11px] font-bold text-sky-700 block">CAT A</span>
+                                        <span id="p7-val-a" class="font-mono text-2xl font-extrabold text-sky-900">0</span>
+                                        <span class="text-[10px] text-sky-600">liter</span>
+                                    </div>
+                                    <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+                                        <span class="text-[11px] font-bold text-amber-700 block">CAT B</span>
+                                        <span id="p7-val-b" class="font-mono text-2xl font-extrabold text-amber-900">0</span>
+                                        <span class="text-[10px] text-amber-600">liter</span>
+                                    </div>
+                                    <div class="bg-violet-50 border border-violet-200 rounded-xl p-3">
+                                        <span class="text-[11px] font-bold text-violet-700 block">TOTAL</span>
+                                        <span id="p7-val-total" class="font-mono text-2xl font-extrabold text-violet-900">0</span>
+                                        <span class="text-[10px] text-violet-600">/ 30 L</span>
+                                    </div>
+                                </div>
+
+                                <!-- Info Validasi Rasio & Sisa Siklus -->
+                                <div class="bg-slate-900 text-white rounded-xl p-4 space-y-2.5 text-xs">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Validasi Rasio (2 : 3):</span>
+                                        <span id="p7-ratio-badge" class="px-2.5 py-0.5 rounded-full font-bold bg-slate-700 text-slate-300">BELUM TERISI</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-slate-400">Siklus Bolak-Balik:</span>
+                                        <span id="p7-cycle-text" class="font-mono font-bold text-amber-300">0 / 0 siklus</span>
+                                    </div>
+                                    <div class="flex items-center justify-between pt-2 border-t border-slate-700">
+                                        <span class="text-slate-400">Lampu Gangguan (Fault):</span>
+                                        <div class="flex items-center space-x-2">
+                                            <span id="p7-fault-lamp" class="w-4 h-4 rounded-full bg-slate-700 border border-slate-500 inline-block"></span>
+                                            <span id="p7-fault-text" class="font-bold text-slate-300">PADAM</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Tombol Kontrol Simulasi -->
+                                <div class="grid grid-cols-2 gap-2.5">
+                                    <button onclick="p7Action('add_a')" class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                                        + ISI CAT A (1 L)
+                                    </button>
+                                    <button onclick="p7Action('add_b')" class="py-2.5 px-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                                        + ISI CAT B (1 L)
+                                    </button>
+                                    <button onclick="p7Action('start')" class="col-span-2 py-2.5 px-4 rounded-xl bg-zelio-green hover:bg-green-600 text-white font-bold text-sm shadow transition active:scale-95">
+                                        ▶ MULAI PROSES ADUK (BOLAK-BALIK)
+                                    </button>
+                                    <button id="p7-emg-btn" onclick="p7Action('emg')" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs transition">
+                                        Emergency: NORMAL
+                                    </button>
+                                    <button id="p7-ol-btn" onclick="p7Action('ol')" class="py-2 px-3 rounded-xl bg-orange-600 hover:bg-orange-500 text-white font-bold text-xs transition">
+                                        Overload: OK
+                                    </button>
+                                    <button onclick="p7Action('out')" class="py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                                        Buka Keran OUT (Kosongkan)
+                                    </button>
+                                    <button onclick="p7Action('reset')" class="py-2 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-xs transition">
+                                        Reset Sistem
+                                    </button>
+                                </div>
+                            </div>
                         </div>
-                    </div>
 
-                    <!-- Step 3 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 flex space-x-4 items-start">
-                        <div class="w-9 h-9 rounded-full bg-zelio-green text-white font-bold flex items-center justify-center shrink-0">3</div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg">Pilih Bahasa & Setujui Lisensi</h3>
-                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Pilih bahasa pengantar (biasanya <em>English</em>), klik <strong>Next</strong>, baca dan centang persetujuan lisensi (<em>I accept the terms...</em>), lalu klik <strong>Next</strong>.
-                            </p>
+                        <!-- Keterangan Soal LKS -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-600 space-y-1.5 leading-relaxed">
+                            <h4 class="font-bold text-slate-900">Ringkasan Ketentuan Soal (LKS Industrial Control Kab. Purworejo 2026)</h4>
+                            <p>&bull; Campuran dua warna (<strong>A</strong> dan <strong>B</strong>) dengan perbandingan tepat <strong>2 : 3</strong>, kapasitas maksimal tangki <strong>30 liter</strong>.</p>
+                            <p>&bull; Setiap menekan tombol <strong>ISI (A maupun B)</strong> akan keluar cairan sebanyak <strong>1 liter</strong>. Jika perbandingan belum sesuai atau melebihi kapasitas, pencampur tidak dapat dioperasikan.</p>
+                            <p>&bull; Pengaduk berputar <strong>bolak-balik</strong> sebanyak jumlah total liter cairan yang dicampurkan.</p>
+                            <p>&bull; Saat <strong>Emergency</strong> ditekan: sistem berhenti dan lampu <strong>berkedip tiap 1 detik</strong>. Saat direset, sistem <strong>melanjutkan proses (tidak mengulang dari awal)</strong>.</p>
+                            <p>&bull; Saat <strong>Overload</strong> bekerja: sistem berhenti dan lampu <strong>menyala terus</strong>. Saat direset, sistem <strong>melanjutkan proses</strong> dan lampu padam.</p>
                         </div>
-                    </div>
-
-                    <!-- Step 4 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 flex space-x-4 items-start">
-                        <div class="w-9 h-9 rounded-full bg-zelio-green text-white font-bold flex items-center justify-center shrink-0">4</div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg">Pilih Tipe Instalasi & Folder</h3>
-                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Biarkan folder tujuan default (<code>C:\Program Files (x86)\Schneider Electric\Zelio2</code>), pilih tipe instalasi <strong>Typical / Complete</strong>, lalu klik <strong>Install</strong>.
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Step 5 -->
-                    <div class="bg-white p-6 rounded-2xl border border-slate-200 flex space-x-4 items-start">
-                        <div class="w-9 h-9 rounded-full bg-zelio-green text-white font-bold flex items-center justify-center shrink-0">5</div>
-                        <div>
-                            <h3 class="font-bold text-slate-900 text-lg">Selesai & Instalasi Driver Kabel</h3>
-                            <p class="text-slate-600 text-sm mt-1 leading-relaxed">
-                                Tunggu hingga bilah progres selesai dan klik <strong>Finish</strong>. Saat pertama kali menghubungkan kabel pemrograman <strong>SR2 USB01</strong> ke PC, pastikan driver terdeteksi di <em>Device Manager</em>.
-                            </p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sidebar Kebutuhan Sistem -->
-                <div class="space-y-6">
-                    <div class="bg-slate-900 text-white p-6 rounded-2xl shadow-md">
-                        <h3 class="font-bold text-lg mb-4 flex items-center space-x-2">
-                            <i data-lucide="laptop" class="w-5 h-5 text-green-400"></i>
-                            <span>Kebutuhan Sistem</span>
-                        </h3>
-                        <ul class="space-y-3 text-sm text-slate-300">
-                            <li class="flex justify-between border-b border-slate-700 pb-2">
-                                <span>OS</span>
-                                <span class="text-white font-medium">Windows 10 / 11</span>
-                            </li>
-                            <li class="flex justify-between border-b border-slate-700 pb-2">
-                                <span>RAM</span>
-                                <span class="text-white font-medium">Minimal 2 GB</span>
-                            </li>
-                            <li class="flex justify-between border-b border-slate-700 pb-2">
-                                <span>Ruang Disk</span>
-                                <span class="text-white font-medium">Min. 500 MB</span>
-                            </li>
-                            <li class="flex justify-between">
-                                <span>Kabel Transfer</span>
-                                <span class="text-white font-medium">SR2 USB01</span>
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div class="bg-amber-50 border border-amber-200 p-5 rounded-2xl">
-                        <div class="flex items-center space-x-2 text-amber-800 font-bold mb-2">
-                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
-                            <span>Tips Penting</span>
-                        </div>
-                        <p class="text-sm text-amber-900/80 leading-relaxed">
-                            Anda tidak wajib memiliki unit fisik Zelio untuk belajar. Zelio Soft 2 memiliki fitur <strong>Mode Simulasi</strong> yang sangat akurat untuk menguji program Ladder atau FBD langsung di komputer!
-                        </p>
                     </div>
                 </div>
             </div>
@@ -3396,6 +3335,202 @@
         }
 
         sk1UpdateUI();
+
+        // ===== PROGRAM 7: SISTEM PENCAMPUR CAT (LKS PURWOREJO 2026) =====
+        const p7 = {
+            a: 0,
+            b: 0,
+            running: false,
+            emg: false,
+            ol: false,
+            cycleDone: 0,
+            cycleTarget: 0,
+            dir: 'STOP', // 'STOP', 'LEFT', 'RIGHT'
+            interval: null
+        };
+
+        function p7IsRatioValid() {
+            const total = p7.a + p7.b;
+            return total > 0 && total <= 30 && (p7.a * 3 === p7.b * 2);
+        }
+
+        function p7StopTimer() {
+            if (p7.interval) {
+                clearInterval(p7.interval);
+                p7.interval = null;
+            }
+        }
+
+        function p7RunLoop() {
+            p7StopTimer();
+            if (!p7.running || p7.emg || p7.ol) return;
+            p7.interval = setInterval(() => {
+                if (!p7.running || p7.emg || p7.ol) {
+                    p7StopTimer();
+                    p7UpdateUI();
+                    return;
+                }
+                if (p7.dir === 'RIGHT' || p7.dir === 'STOP') {
+                    p7.dir = 'LEFT';
+                } else {
+                    p7.dir = 'RIGHT';
+                    p7.cycleDone += 1;
+                    if (p7.cycleDone >= p7.cycleTarget) {
+                        p7.running = false;
+                        p7.dir = 'STOP';
+                        p7StopTimer();
+                    }
+                }
+                p7UpdateUI();
+            }, 650);
+        }
+
+        function p7UpdateUI() {
+            const total = p7.a + p7.b;
+            const valid = p7IsRatioValid();
+
+            const valA = document.getElementById('p7-val-a');
+            const valB = document.getElementById('p7-val-b');
+            const valTotal = document.getElementById('p7-val-total');
+            const ratioBadge = document.getElementById('p7-ratio-badge');
+            const cycleText = document.getElementById('p7-cycle-text');
+            const status = document.getElementById('p7-status');
+            const liquid = document.getElementById('p7-liquid');
+            const arrLeft = document.getElementById('p7-arr-left');
+            const arrRight = document.getElementById('p7-arr-right');
+            const faultLamp = document.getElementById('p7-fault-lamp');
+            const faultText = document.getElementById('p7-fault-text');
+            const emgBtn = document.getElementById('p7-emg-btn');
+            const olBtn = document.getElementById('p7-ol-btn');
+
+            if (valA) valA.textContent = p7.a;
+            if (valB) valB.textContent = p7.b;
+            if (valTotal) valTotal.textContent = total;
+            if (cycleText) cycleText.textContent = `${p7.cycleDone} / ${p7.cycleTarget} siklus`;
+
+            if (liquid) {
+                const maxH = 152;
+                const h = Math.min(maxH, (total / 30) * maxH);
+                liquid.setAttribute('y', 248 - h);
+                liquid.setAttribute('height', h);
+                liquid.setAttribute('fill', total > 30 ? '#ef4444' : valid ? '#8b5cf6' : '#64748b');
+            }
+
+            if (ratioBadge) {
+                if (total === 0) {
+                    ratioBadge.textContent = 'BELUM TERISI';
+                    ratioBadge.className = 'px-2.5 py-0.5 rounded-full font-bold bg-slate-700 text-slate-300';
+                } else if (total > 30) {
+                    ratioBadge.textContent = 'MELEBIHI KAPASITAS (> 30 L)';
+                    ratioBadge.className = 'px-2.5 py-0.5 rounded-full font-bold bg-red-600/30 text-red-300 border border-red-500/50';
+                } else if (valid) {
+                    ratioBadge.textContent = 'SESUAI (2 : 3) — SIAP';
+                    ratioBadge.className = 'px-2.5 py-0.5 rounded-full font-bold bg-green-600/30 text-green-300 border border-green-500/50';
+                } else {
+                    ratioBadge.textContent = 'TIDAK SESUAI (≠ 2 : 3)';
+                    ratioBadge.className = 'px-2.5 py-0.5 rounded-full font-bold bg-amber-600/30 text-amber-300 border border-amber-500/50';
+                }
+            }
+
+            if (arrLeft) arrLeft.setAttribute('opacity', p7.dir === 'LEFT' ? '1' : '0.15');
+            if (arrRight) arrRight.setAttribute('opacity', p7.dir === 'RIGHT' ? '1' : '0.15');
+
+            if (faultLamp && faultText) {
+                if (p7.emg) {
+                    faultLamp.className = 'w-4 h-4 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] animate-ping inline-block';
+                    faultText.textContent = 'BERKEDIP (1 dtk) — EMERGENCY';
+                    faultText.className = 'font-bold text-red-400';
+                } else if (p7.ol) {
+                    faultLamp.className = 'w-4 h-4 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b] inline-block';
+                    faultText.textContent = 'MENYALA — OVERLOAD';
+                    faultText.className = 'font-bold text-amber-300';
+                } else {
+                    faultLamp.className = 'w-4 h-4 rounded-full bg-slate-700 border border-slate-500 inline-block';
+                    faultText.textContent = 'PADAM';
+                    faultText.className = 'font-bold text-slate-300';
+                }
+            }
+
+            if (emgBtn) emgBtn.textContent = p7.emg ? 'Reset Emergency' : 'Emergency: NORMAL';
+            if (olBtn) olBtn.textContent = p7.ol ? 'Reset Overload' : 'Overload: OK';
+
+            if (status) {
+                if (p7.emg) {
+                    status.textContent = 'EMERGENCY (BERHENTI)';
+                    status.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white animate-pulse';
+                } else if (p7.ol) {
+                    status.textContent = 'OVERLOAD (BERHENTI)';
+                    status.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white';
+                } else if (p7.running) {
+                    status.textContent = `MENGADUK (${p7.dir === 'LEFT' ? 'KIRI' : 'KANAN'})`;
+                    status.className = 'px-3 py-1 rounded-full text-xs font-bold bg-violet-600 text-white';
+                } else if (p7.cycleTarget > 0 && p7.cycleDone >= p7.cycleTarget) {
+                    status.textContent = 'SELESAI — SIAP OUT';
+                    status.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-600 text-white';
+                } else {
+                    status.textContent = 'STANDBY';
+                    status.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-200 border border-slate-600';
+                }
+            }
+        }
+
+        function p7FlashDrop(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.setAttribute('opacity', '1');
+            setTimeout(() => el.setAttribute('opacity', '0'), 220);
+        }
+
+        function p7Action(act) {
+            if (act === 'add_a' && !p7.running && !p7.emg && !p7.ol) {
+                p7.a += 1;
+                p7FlashDrop('p7-drop-a');
+            } else if (act === 'add_b' && !p7.running && !p7.emg && !p7.ol) {
+                p7.b += 1;
+                p7FlashDrop('p7-drop-b');
+            } else if (act === 'start') {
+                if (!p7.emg && !p7.ol && p7IsRatioValid() && !p7.running) {
+                    p7.cycleTarget = p7.a + p7.b;
+                    p7.cycleDone = 0;
+                    p7.running = true;
+                    p7.dir = 'LEFT';
+                    p7RunLoop();
+                }
+            } else if (act === 'emg') {
+                p7.emg = !p7.emg;
+                if (p7.emg) {
+                    p7StopTimer();
+                } else if (!p7.ol && p7.running) {
+                    p7RunLoop(); // Lanjutkan proses tanpa mengulang dari awal
+                }
+            } else if (act === 'ol') {
+                p7.ol = !p7.ol;
+                if (p7.ol) {
+                    p7StopTimer();
+                } else if (!p7.emg && p7.running) {
+                    p7RunLoop(); // Lanjutkan proses tanpa mengulang dari awal
+                }
+            } else if (act === 'out' && !p7.running && !p7.emg && !p7.ol) {
+                p7.a = 0;
+                p7.b = 0;
+                p7.cycleDone = 0;
+                p7.cycleTarget = 0;
+                p7.dir = 'STOP';
+            } else if (act === 'reset') {
+                p7StopTimer();
+                p7.a = 0;
+                p7.b = 0;
+                p7.running = false;
+                p7.emg = false;
+                p7.ol = false;
+                p7.cycleDone = 0;
+                p7.cycleTarget = 0;
+                p7.dir = 'STOP';
+            }
+            p7UpdateUI();
+        }
+
+        p7UpdateUI();
     </script>
 </body>
 </html>
