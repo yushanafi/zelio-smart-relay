@@ -71,9 +71,8 @@
                     <a href="#pengertian" class="hover:text-zelio-green transition">Pengertian</a>
                     <a href="#spesifikasi" class="hover:text-zelio-green transition">Spesifikasi</a>
                     <a href="#instalasi" class="hover:text-zelio-green transition">Instalasi Zelio Soft</a>
-                    <a href="#penggunaan" class="hover:text-zelio-green transition">Contoh Aplikasi</a>
-                    <a href="#fungsi" class="hover:text-zelio-green transition">Fungsi</a>
                     <a href="#toolbar-ld" class="hover:text-zelio-green transition">Ikon Program</a>
+                    <a href="#fungsi-khusus" class="hover:text-zelio-green transition">Fungsi Khusus</a>
                     <a href="#pemrograman" class="hover:text-zelio-green transition">Latihan Program</a>
                     <button id="pwa-install-btn" class="hidden inline-flex items-center space-x-1.5 px-3 py-1.5 rounded-lg bg-zelio-green hover:bg-green-600 text-white text-xs font-semibold shadow-sm transition">
                         <i data-lucide="download" class="w-4 h-4"></i>
@@ -91,9 +90,8 @@
             <a href="#pengertian" class="block py-1.5 hover:text-zelio-green">Pengertian</a>
             <a href="#spesifikasi" class="block py-1.5 hover:text-zelio-green">Spesifikasi</a>
             <a href="#instalasi" class="block py-1.5 hover:text-zelio-green">Instalasi Zelio Soft</a>
-            <a href="#penggunaan" class="block py-1.5 hover:text-zelio-green">Contoh Aplikasi</a>
-            <a href="#fungsi" class="block py-1.5 hover:text-zelio-green">Fungsi</a>
             <a href="#toolbar-ld" class="block py-1.5 hover:text-zelio-green">Ikon Program</a>
+            <a href="#fungsi-khusus" class="block py-1.5 hover:text-zelio-green">Fungsi Khusus</a>
             <a href="#pemrograman" class="block py-1.5 hover:text-zelio-green">Latihan Program</a>
             <button id="pwa-install-btn-mobile" class="hidden w-full mt-2 inline-flex items-center justify-center space-x-2 px-4 py-2 rounded-lg bg-zelio-green text-white text-sm font-semibold shadow-sm">
                 <i data-lucide="download" class="w-4 h-4"></i>
@@ -373,77 +371,489 @@
             </div>
         </section>
 
-        <!-- Bagian 2: Fungsi Smart Relay -->
-        <section id="fungsi" class="scroll-mt-24">
+        <!-- Bagian Baru: Fungsi Khusus Zelio (Counter Comparator, dll.) -->
+        <section id="fungsi-khusus" class="scroll-mt-24">
             <div class="max-w-3xl mb-10">
-                <span class="text-zelio-green font-semibold text-sm tracking-wider uppercase">Kapabilitas Sistem</span>
-                <h2 class="text-3xl font-bold text-slate-900 mt-2">Fungsi Utama Smart Relay Zelio</h2>
+                <span class="text-zelio-green font-semibold text-sm tracking-wider uppercase">Fitur Lanjutan</span>
+                <h2 class="text-3xl font-bold text-slate-900 mt-2">Fungsi Khusus Smart Relay Zelio</h2>
+                <p class="text-slate-600 mt-2">Pelajari cara kerja blok fungsi khusus pada Zelio Logic melalui visualisasi interaktif agar lebih mudah dipahami sebelum diterapkan ke dalam program Ladder Diagram.</p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center mb-4">
-                        <i data-lucide="timer" class="w-6 h-6"></i>
+            <!-- Simulator Visual Interaktif: Timer (T) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                <div class="bg-gradient-to-r from-indigo-600 to-violet-600 px-6 py-4 text-white flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-white/20 backdrop-blur-sm p-2 rounded-xl border border-white/30">
+                            <svg viewBox="0 0 48 24" class="w-10 h-5">
+                                <circle cx="24" cy="12" r="9" fill="#fef08a" stroke="#fff" stroke-width="2"/>
+                                <line x1="24" y1="12" x2="24" y2="7" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="24" y1="12" x2="28" y2="14" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Timer (T) — Pewaktu</h3>
+                            <p class="text-xs text-indigo-100">Mengatur tunda waktu aktif/mati beban seperti ON-Delay, OFF-Delay, Pulse, dan Flashing</p>
+                        </div>
                     </div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Pewaktuan (Timer)</h3>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold border border-white/30">Simulasi Visual</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Penjelasan & Pilihan Mode -->
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 space-y-1.5">
+                            <h4 class="font-bold text-indigo-900 flex items-center space-x-2">
+                                <i data-lucide="timer" class="w-4 h-4"></i>
+                                <span>Pengertian &amp; Input Utama</span>
+                            </h4>
+                            <p class="text-indigo-900/80 leading-relaxed">
+                                <strong>Timer (T1–T28)</strong> memiliki 2 input utama: <strong>TT</strong> (<em>Trigger/Command</em> untuk memicu waktu) dan <strong>RT</strong> (<em>Reset</em>). Saat waktu tunda (<em>Setpoint</em>) tercapai, kontak <code>T1</code> akan berubah status untuk mengendalikan beban <code>Q1</code>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                            <h4 class="font-bold text-slate-900 flex items-center space-x-2">
+                                <i data-lucide="lightbulb" class="w-4 h-4 text-zelio-green"></i>
+                                <span>Contoh Aplikasi Nyata</span>
+                            </h4>
+                            <p id="tmr-app-desc" class="text-slate-600 leading-relaxed">
+                                <strong>ON-Delay (Mode A):</strong> Menunda motor menyala selama beberapa detik setelah tombol Start ditekan (misal: peringatan sirene sebelum mesin berputar).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Tab Pilihan Mode Timer -->
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="tmrSetMode('ON')" id="tmr-mode-ON" class="tmr-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition">Mode A: ON-Delay</button>
+                        <button onclick="tmrSetMode('OFF')" id="tmr-mode-OFF" class="tmr-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">Mode C: OFF-Delay</button>
+                        <button onclick="tmrSetMode('FLASH')" id="tmr-mode-FLASH" class="tmr-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition">Mode L: Flashing (Kedip)</button>
+                    </div>
+
+                    <!-- Area Visual Layar LCD Timer & Panel Kontrol -->
+                    <div class="grid lg:grid-cols-12 gap-6 items-center bg-slate-900 text-white rounded-2xl p-5 sm:p-6">
+                        <!-- Visualisasi Layar Timer & Progress Bar -->
+                        <div class="lg:col-span-7 flex flex-col items-center space-y-4">
+                            <div class="w-full max-w-md bg-slate-800 border-2 border-slate-600 rounded-2xl p-5 shadow-inner text-center space-y-3">
+                                <div class="flex justify-between items-center text-[11px] font-mono text-slate-400">
+                                    <span>BLOK: <strong class="text-indigo-400">T1</strong></span>
+                                    <span id="tmr-mode-badge" class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">MODE: ON-DELAY</span>
+                                </div>
+                                <div class="bg-[#8ca35b] border-4 border-slate-700 rounded-xl py-4 px-6 font-mono text-slate-900 shadow-inner">
+                                    <div class="text-xs font-bold tracking-widest opacity-80">ELAPSED TIME</div>
+                                    <div id="tmr-display-val" class="text-5xl font-extrabold tracking-widest my-1">0.0s</div>
+                                    <div class="text-xs font-bold opacity-80">SETPOINT: <span id="tmr-display-set">3.0</span>s</div>
+                                </div>
+                                <!-- Bar Progres Waktu -->
+                                <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                                    <div id="tmr-progress-bar" class="h-full bg-gradient-to-r from-indigo-500 to-amber-400 transition-all duration-100" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Mini Ladder Diagram Reaktif T1 -> Q1 -->
+                            <div class="w-full max-w-md bg-white rounded-xl p-2 border border-slate-700">
+                                <svg viewBox="0 0 380 54" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <line x1="12" y1="30" x2="88" y2="30" stroke="#ef4444" stroke-width="3"/>
+                                    <text x="24" y="17" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">T1 (Timer)</text>
+                                    <line id="tmr-ld-contact" x1="88" y1="35" x2="122" y2="18" stroke="#0f172a" stroke-width="3" class="transition-all duration-150"/>
+                                    <line id="tmr-ld-wire" x1="122" y1="30" x2="310" y2="30" stroke="#0f172a" stroke-width="3" class="transition-all duration-150"/>
+                                    <text x="280" y="17" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">[ Q1</text>
+                                    <rect id="tmr-ld-coil" x="310" y="19" width="22" height="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" class="transition-colors duration-150"/>
+                                    <line id="tmr-ld-out" x1="332" y1="30" x2="368" y2="30" stroke="#0f172a" stroke-width="3"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Panel Kontrol Interaktif Timer -->
+                        <div class="lg:col-span-5 space-y-4 bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Simulasi Input Timer (T1)</h4>
+
+                            <div class="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-slate-700">
+                                <label for="tmr-set-input" class="text-xs font-semibold text-slate-300">Lama Timer (detik):</label>
+                                <input id="tmr-set-input" type="number" min="1" max="15" value="3" onchange="tmrSetDuration(this.value)" class="w-16 px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-white text-center font-mono font-bold focus:outline-none focus:border-indigo-500">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="tmr-trigger-btn" onclick="tmrToggleInput()" class="col-span-2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow transition active:scale-95">
+                                    I1 (Trigger TT): OFF
+                                </button>
+                                <button onclick="tmrReset()" class="col-span-2 py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs transition active:scale-95">
+                                    Reset (RT)
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-700">
+                                <span class="text-xs text-slate-400">Status Output <strong class="text-white">Q1</strong>:</span>
+                                <span id="tmr-status-q1" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600">OFF (MENUNGGU)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator Visual Interaktif: Counter (C) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                <div class="bg-gradient-to-r from-emerald-600 to-teal-600 px-6 py-4 text-white flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-white/20 backdrop-blur-sm p-2 rounded-xl border border-white/30">
+                            <svg viewBox="0 0 48 24" class="w-10 h-5">
+                                <rect x="3" y="4" width="42" height="16" rx="2" fill="#0f172a" stroke="#4ade80" stroke-width="1.5"/>
+                                <text x="24" y="16" font-family="monospace" font-size="11" font-weight="bold" fill="#fff" text-anchor="middle">0 0 5</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Counter (C) — Pencacah</h3>
+                            <p class="text-xs text-emerald-100">Menghitung jumlah pulsa/kejadian naik (Up) atau turun (Down) hingga nilai target tercapai</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold border border-white/30">Simulasi Visual</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Penjelasan & Analogi -->
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-emerald-50/70 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
+                            <h4 class="font-bold text-emerald-900 flex items-center space-x-2">
+                                <i data-lucide="hash" class="w-4 h-4"></i>
+                                <span>Pengertian &amp; Input Utama</span>
+                            </h4>
+                            <p class="text-emerald-900/80 leading-relaxed">
+                                <strong>Counter (C1–C28)</strong> memiliki 3 jalur penting: <strong>CC</strong> (<em>Counting</em>/masukan pulsa), <strong>DC</strong> (<em>Direction</em>/arah hitung naik atau turun), dan <strong>RC</strong> (<em>Reset</em>/mengembalikan hitungan ke 0). Saat hitungan mencapai <strong>Setpoint</strong>, kontak <code>C1</code> akan <strong>MENUTUP</strong>.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                            <h4 class="font-bold text-slate-900 flex items-center space-x-2">
+                                <i data-lucide="package-check" class="w-4 h-4 text-zelio-green"></i>
+                                <span>Contoh Aplikasi Nyata</span>
+                            </h4>
+                            <p class="text-slate-600 leading-relaxed">
+                                Pada <strong>mesin pengemasan (packing)</strong>: sensor mendeteksi botol yang lewat di konveyor. Setelah <strong>5 botol</strong> masuk ke kardus (<code>C1 = Setpoint</code>), output <code>Q1</code> aktif untuk menyegel kardus lalu mereset hitungan kembali ke 0.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Area Visual Display Counter & Panel Kontrol -->
+                    <div class="grid lg:grid-cols-12 gap-6 items-center bg-slate-900 text-white rounded-2xl p-5 sm:p-6">
+                        <!-- Visualisasi Layar Counter & Progress Bar -->
+                        <div class="lg:col-span-7 flex flex-col items-center space-y-4">
+                            <div class="w-full max-w-md bg-slate-800 border-2 border-slate-600 rounded-2xl p-5 shadow-inner text-center space-y-3">
+                                <div class="flex justify-between items-center text-[11px] font-mono text-slate-400">
+                                    <span>BLOK: <strong class="text-emerald-400">C1</strong></span>
+                                    <span id="cnt-mode-badge" class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">MODE: COUNT UP (NAIK)</span>
+                                </div>
+                                <div class="bg-[#8ca35b] border-4 border-slate-700 rounded-xl py-4 px-6 font-mono text-slate-900 shadow-inner">
+                                    <div class="text-xs font-bold tracking-widest opacity-80">CURRENT VALUE</div>
+                                    <div id="cnt-display-val" class="text-5xl font-extrabold tracking-widest my-1">000</div>
+                                    <div class="text-xs font-bold opacity-80">SETPOINT (TARGET): <span id="cnt-display-target">5</span></div>
+                                </div>
+                                <!-- Bar Progres Menuju Target -->
+                                <div class="w-full h-3 bg-slate-900 rounded-full overflow-hidden border border-slate-700">
+                                    <div id="cnt-progress-bar" class="h-full bg-gradient-to-r from-emerald-500 to-amber-400 transition-all duration-200" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Mini Ladder Diagram Reaktif C1 -> Q1 -->
+                            <div class="w-full max-w-md bg-white rounded-xl p-2 border border-slate-700">
+                                <svg viewBox="0 0 380 54" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <line x1="12" y1="30" x2="88" y2="30" stroke="#ef4444" stroke-width="3"/>
+                                    <text x="24" y="17" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">C1 (Target)</text>
+                                    <line id="cnt-ld-contact" x1="88" y1="35" x2="122" y2="18" stroke="#0f172a" stroke-width="3" class="transition-all duration-150"/>
+                                    <line id="cnt-ld-wire" x1="122" y1="30" x2="310" y2="30" stroke="#0f172a" stroke-width="3" class="transition-all duration-150"/>
+                                    <text x="280" y="17" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">[ Q1</text>
+                                    <rect id="cnt-ld-coil" x="310" y="19" width="22" height="22" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" class="transition-colors duration-150"/>
+                                    <line id="cnt-ld-out" x1="332" y1="30" x2="368" y2="30" stroke="#0f172a" stroke-width="3"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Panel Kontrol Interaktif Counter -->
+                        <div class="lg:col-span-5 space-y-4 bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Simulasi Input Counter (C1)</h4>
+
+                            <div class="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-slate-700">
+                                <label for="cnt-target-input" class="text-xs font-semibold text-slate-300">Target (Setpoint):</label>
+                                <input id="cnt-target-input" type="number" min="1" max="50" value="5" onchange="cntSetTarget(this.value)" class="w-16 px-2 py-1 rounded-lg bg-slate-800 border border-slate-600 text-white text-center font-mono font-bold focus:outline-none focus:border-emerald-500">
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="cntPulse()" class="col-span-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition active:scale-95">
+                                    + Kirim 1 Pulsa (CC)
+                                </button>
+                                <button id="cnt-dir-btn" onclick="cntToggleDir()" class="py-2 px-3 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-semibold text-xs border border-slate-500 transition">
+                                    DC: UP (Naik)
+                                </button>
+                                <button onclick="cntReset()" class="py-2 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-xs transition active:scale-95">
+                                    Reset (RC)
+                                </button>
+                            </div>
+
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-700">
+                                <span class="text-xs text-slate-400">Status Output <strong class="text-white">Q1</strong>:</span>
+                                <span id="cnt-status-q1" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600">OFF (BELUM TERCAPAI)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator Visual Interaktif: Counter Comparator (V) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                <div class="bg-gradient-to-r from-amber-600 to-yellow-600 px-6 py-4 text-white flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-white/20 backdrop-blur-sm p-2 rounded-xl border border-white/30">
+                            <svg viewBox="0 0 36 24" class="w-8 h-5">
+                                <line x1="18" y1="2" x2="18" y2="22" stroke="#fff" stroke-width="2.5"/>
+                                <line x1="6" y1="8" x2="30" y2="8" stroke="#fff" stroke-width="2.5"/>
+                                <polygon points="6,8 2,17 10,17" fill="#fef08a"/>
+                                <polygon points="30,8 26,17 34,17" fill="#fef08a"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Counter Comparator (V)</h3>
+                            <p class="text-xs text-amber-100">Membandingkan nilai dua Counter (C1 &amp; C2) atau Counter dengan nilai konstan</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold border border-white/30">Simulasi Visual</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <!-- Penjelasan Singkat & Analogi -->
+                    <div class="grid md:grid-cols-2 gap-4 text-sm">
+                        <div class="bg-amber-50/70 border border-amber-200 rounded-2xl p-4 space-y-1.5">
+                            <h4 class="font-bold text-amber-900 flex items-center space-x-2">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                                <span>Analogi Timbangan</span>
+                            </h4>
+                            <p class="text-amber-900/80 leading-relaxed">
+                                <strong>Counter Comparator (V1–V8)</strong> bekerja seperti <em>timbangan digital</em>. Alat ini membandingkan isi dari <strong>Counter 1 (C1)</strong> dan <strong>Counter 2 (C2)</strong> menggunakan operator logika. Jika perbandingannya <strong>BENAR</strong>, kontak <code>V1</code> akan <strong>MENUTUP</strong> dan menyalakan output.
+                            </p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                            <h4 class="font-bold text-slate-900 flex items-center space-x-2">
+                                <i data-lucide="factory" class="w-4 h-4 text-zelio-green"></i>
+                                <span>Contoh Aplikasi Nyata</span>
+                            </h4>
+                            <p class="text-slate-600 leading-relaxed">
+                                Misal pada <strong>gudang/parkiran</strong>: <code>C1</code> menghitung barang/mobil <em>masuk</em>, <code>C2</code> menghitung yang <em>keluar</em>. Jika <code>C1 &gt; C2</code> berarti ruangan masih terisi; jika <code>C1 = C2</code> berarti ruangan sudah kosong!
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Area Visual Timbangan & Ladder Diagram Mini -->
+                    <div class="grid lg:grid-cols-12 gap-6 items-center bg-slate-900 text-white rounded-2xl p-5 sm:p-6">
+                        <!-- Visualisasi Timbangan Dinamis -->
+                        <div class="lg:col-span-7 flex flex-col items-center">
+                            <svg id="cc-svg" viewBox="0 0 420 210" class="w-full max-w-md h-auto" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Alas & Tiang Timbangan -->
+                                <rect x="145" y="182" width="130" height="14" rx="4" fill="#475569"/>
+                                <rect x="202" y="72" width="16" height="112" rx="4" fill="#64748b"/>
+                                <circle cx="210" cy="76" r="14" fill="#eab308" stroke="#fef08a" stroke-width="2"/>
+                                <text id="cc-svg-op" x="210" y="82" font-family="monospace" font-size="16" font-weight="bold" fill="#0f172a" text-anchor="middle">=</text>
+
+                                <!-- Lengan Timbangan (berputar miring sesuai C1 vs C2) -->
+                                <g id="cc-beam" transform="rotate(0, 210, 76)" style="transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);">
+                                    <rect x="65" y="71" width="290" height="10" rx="5" fill="#cbd5e1"/>
+                                    <!-- Tali Kiri (C1) -->
+                                    <line x1="90" y1="81" x2="62" y2="128" stroke="#94a3b8" stroke-width="2"/>
+                                    <line x1="90" y1="81" x2="118" y2="128" stroke="#94a3b8" stroke-width="2"/>
+                                    <!-- Wadah Kiri (C1) -->
+                                    <rect x="46" y="128" width="88" height="40" rx="8" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+                                    <text x="90" y="144" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e0f2fe" text-anchor="middle">COUNTER C1</text>
+                                    <text id="cc-svg-c1" x="90" y="162" font-family="monospace" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+
+                                    <!-- Tali Kanan (C2) -->
+                                    <line x1="330" y1="81" x2="302" y2="128" stroke="#94a3b8" stroke-width="2"/>
+                                    <line x1="330" y1="81" x2="358" y2="128" stroke="#94a3b8" stroke-width="2"/>
+                                    <!-- Wadah Kanan (C2) -->
+                                    <rect x="286" y="128" width="88" height="40" rx="8" fill="#4f46e5" stroke="#818cf8" stroke-width="2"/>
+                                    <text x="330" y="144" font-family="sans-serif" font-size="10" font-weight="bold" fill="#e0e7ff" text-anchor="middle">COUNTER C2</text>
+                                    <text id="cc-svg-c2" x="330" y="162" font-family="monospace" font-size="18" font-weight="bold" fill="#ffffff" text-anchor="middle">5</text>
+                                </g>
+
+                                <!-- Label Status Perbandingan -->
+                                <rect x="115" y="12" width="190" height="28" rx="14" id="cc-svg-badge" fill="#22c55e"/>
+                                <text id="cc-svg-result" x="210" y="30" font-family="sans-serif" font-size="12" font-weight="bold" fill="#ffffff" text-anchor="middle">5 = 5  (BENAR / V1 ON)</text>
+                            </svg>
+
+                            <!-- Mini Ladder Diagram Reaktif V1 -> Q1 -->
+                            <div class="w-full max-w-md bg-white rounded-xl p-2 mt-2 border border-slate-700">
+                                <svg viewBox="0 0 380 54" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+                                    <line x1="12" y1="30" x2="88" y2="30" stroke="#ef4444" stroke-width="3"/>
+                                    <text x="20" y="17" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">V1 (C1 <tspan id="cc-ld-op">=</tspan> C2)</text>
+                                    <line id="cc-ld-contact" x1="88" y1="35" x2="122" y2="30" stroke="#ef4444" stroke-width="3" class="transition-all duration-150"/>
+                                    <line id="cc-ld-wire" x1="122" y1="30" x2="310" y2="30" stroke="#ef4444" stroke-width="3" class="transition-all duration-150"/>
+                                    <text x="280" y="17" font-family="monospace" font-size="11" font-weight="bold" fill="#0f172a">[ Q1</text>
+                                    <rect id="cc-ld-coil" x="310" y="19" width="22" height="22" fill="#22c55e" stroke="#0f172a" stroke-width="2.5" class="transition-colors duration-150"/>
+                                    <line id="cc-ld-out" x1="332" y1="30" x2="368" y2="30" stroke="#ef4444" stroke-width="3"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Panel Kontrol Interaktif -->
+                        <div class="lg:col-span-5 space-y-4 bg-slate-800/80 p-5 rounded-2xl border border-slate-700">
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400">Ubah Nilai &amp; Operator Perbandingan</h4>
+
+                            <!-- Kontrol C1 -->
+                            <div class="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-sky-500/30">
+                                <div>
+                                    <span class="text-xs font-bold text-sky-400 block">Counter C1</span>
+                                    <span class="text-[11px] text-slate-400">Nilai Masukan 1</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="ccChange('c1', -1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold transition active:scale-95">-</button>
+                                    <span id="cc-val-c1" class="w-8 text-center font-mono text-lg font-bold text-white">5</span>
+                                    <button onclick="ccChange('c1', 1)" class="w-8 h-8 rounded-lg bg-sky-600 hover:bg-sky-500 text-white font-bold transition active:scale-95">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Pilihan Operator -->
+                            <div class="space-y-1.5">
+                                <span class="text-[11px] font-semibold text-slate-400 block">Pilih Operator Logika Comparator:</span>
+                                <div class="grid grid-cols-6 gap-1.5">
+                                    <button onclick="ccSetOp('=')" data-op="=" class="cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-amber-500 text-slate-950 transition">=</button>
+                                    <button onclick="ccSetOp('!=')" data-op="!=" class="cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-slate-700 hover:bg-slate-600 text-white transition">&ne;</button>
+                                    <button onclick="ccSetOp('>')" data-op=">" class="cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-slate-700 hover:bg-slate-600 text-white transition">&gt;</button>
+                                    <button onclick="ccSetOp('>=')" data-op=">=" class="cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-slate-700 hover:bg-slate-600 text-white transition">&ge;</button>
+                                    <button onclick="ccSetOp('<')" data-op="<" class="cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-slate-700 hover:bg-slate-600 text-white transition">&lt;</button>
+                                    <button onclick="ccSetOp('<=')" data-op="<=" class="cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-slate-700 hover:bg-slate-600 text-white transition">&le;</button>
+                                </div>
+                            </div>
+
+                            <!-- Kontrol C2 -->
+                            <div class="flex items-center justify-between bg-slate-900/70 p-3 rounded-xl border border-indigo-500/30">
+                                <div>
+                                    <span class="text-xs font-bold text-indigo-400 block">Counter C2</span>
+                                    <span class="text-[11px] text-slate-400">Nilai Masukan 2</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <button onclick="ccChange('c2', -1)" class="w-8 h-8 rounded-lg bg-slate-700 hover:bg-slate-600 text-white font-bold transition active:scale-95">-</button>
+                                    <span id="cc-val-c2" class="w-8 text-center font-mono text-lg font-bold text-white">5</span>
+                                    <button onclick="ccChange('c2', 1)" class="w-8 h-8 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition active:scale-95">+</button>
+                                </div>
+                            </div>
+
+                            <!-- Output Status -->
+                            <div class="flex items-center justify-between pt-2 border-t border-slate-700">
+                                <span class="text-xs text-slate-400">Status Output <strong class="text-white">Q1</strong>:</span>
+                                <span id="cc-status-q1" class="px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/50">ON (BENAR)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simulator Visual Interaktif: Studi Kasus 1 (Monitoring Ruang / Parkiran) -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden mb-8">
+                <div class="bg-gradient-to-r from-sky-600 to-blue-700 px-6 py-4 text-white flex flex-wrap justify-between items-center gap-2">
+                    <div class="flex items-center space-x-3">
+                        <div class="bg-white/20 backdrop-blur-sm p-2 rounded-xl border border-white/30">
+                            <i data-lucide="car" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-lg leading-tight">Studi Kasus 1: Monitoring Ruang / Parkiran Sederhana</h3>
+                            <p class="text-xs text-sky-100">Penerapan <strong>Counter Comparator</strong>: Q1 Kosong (<code>C1 = C2</code>) &bull; Q2 Terisi (<code>C1 &gt; C2</code>) &bull; Q3 Penuh (<code>C1 - C2 &ge; 6</code>)</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-white/20 px-3 py-1 rounded-full font-semibold border border-white/30">Latihan Siswa</span>
+                </div>
+
+                <div class="p-6 space-y-6">
+                    <div class="grid lg:grid-cols-12 gap-6 items-center">
+                        <!-- Visualisasi Area Parkir / Ruangan -->
+                        <div class="lg:col-span-7 bg-slate-900 rounded-2xl p-5 text-white border border-slate-700 space-y-4">
+                            <div class="flex flex-wrap justify-between items-center gap-2 border-b border-slate-700 pb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Visualisasi Area Parkir (Maks. 6 Slot Tampil)</span>
+                                <span id="sk1-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/50">Q1 ON &bull; RUANGAN KOSONG</span>
+                            </div>
+
+                            <!-- Grid Slot Parkir -->
+                            <div id="sk1-slots" class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 py-2">
+                                <!-- Diisi otomatis oleh JS -->
+                            </div>
+
+                            <!-- Ringkasan Nilai Counter & Output Lampu -->
+                            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-2 border-t border-slate-700 text-center">
+                                <div class="bg-slate-800 rounded-xl p-2.5 border border-sky-500/30">
+                                    <span class="text-[10px] font-bold text-sky-400 block">C1 (MASUK)</span>
+                                    <span id="sk1-c1" class="font-mono text-2xl font-extrabold text-white">0</span>
+                                </div>
+                                <div class="bg-slate-800 rounded-xl p-2.5 border border-indigo-500/30">
+                                    <span class="text-[10px] font-bold text-indigo-400 block">C2 (KELUAR)</span>
+                                    <span id="sk1-c2" class="font-mono text-2xl font-extrabold text-white">0</span>
+                                </div>
+                                <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-600 flex flex-col items-center justify-center">
+                                    <div id="sk1-q1-lamp" class="w-5 h-5 rounded-full bg-green-500 shadow-[0_0_10px_#22c55e] mb-1"></div>
+                                    <span class="text-[10px] font-bold text-slate-300">Q1: KOSONG</span>
+                                </div>
+                                <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-600 flex flex-col items-center justify-center">
+                                    <div id="sk1-q2-lamp" class="w-5 h-5 rounded-full bg-amber-900/50 border border-slate-500 mb-1"></div>
+                                    <span class="text-[10px] font-bold text-slate-300">Q2: TERISI</span>
+                                </div>
+                                <div class="bg-slate-800 rounded-xl p-2.5 border border-slate-600 flex flex-col items-center justify-center col-span-2 sm:col-span-1">
+                                    <div id="sk1-q3-lamp" class="w-5 h-5 rounded-full bg-red-900/50 border border-slate-500 mb-1"></div>
+                                    <span class="text-[10px] font-bold text-slate-300">Q3: PENUH</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel Tombol Sensor & Penjelasan Logika -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs sm:text-sm text-slate-600">
+                                <h4 class="font-bold text-slate-900 flex items-center space-x-2">
+                                    <i data-lucide="list-checks" class="w-4 h-4 text-zelio-green"></i>
+                                    <span>Logika Counter Comparator</span>
+                                </h4>
+                                <p><strong>V1 (<code>C1 = C2</code>)</strong> &rarr; <strong>Q1 ON</strong> (Lampu Hijau / Ruangan Kosong)</p>
+                                <p><strong>V2 (<code>C1 &gt; C2</code>)</strong> &rarr; <strong>Q2 ON</strong> (Lampu Kuning / Ruangan Terisi)</p>
+                                <p><strong>V3 (<code>C1 - C2 &ge; 6</code>)</strong> &rarr; <strong>Q3 ON</strong> (Lampu Merah / Parkir Penuh)</p>
+                                <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg p-2 mt-2">
+                                    <strong>Coba uji:</strong> Tekan <strong>I1 (Masuk)</strong> 6 kali hingga seluruh slot penuh dan <strong>Q3 ON</strong>. Tekan <strong>I2 (Keluar)</strong> untuk mengosongkan slot kembali!
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button onclick="sk1Action('in')" class="py-3 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                                    I1: Masuk (+1 C1)
+                                </button>
+                                <button onclick="sk1Action('out')" class="py-3 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs sm:text-sm shadow transition active:scale-95">
+                                    I2: Keluar (+1 C2)
+                                </button>
+                                <button onclick="sk1Action('reset')" class="col-span-2 py-2.5 px-3 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm transition active:scale-95">
+                                    I3: Reset C1 &amp; C2 ke 0
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kartu Ringkasan Fungsi Khusus Lainnya -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow space-y-2">
+                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
+                        <i data-lucide="gauge" class="w-6 h-6"></i>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-lg">Analog Comparator (A)</h4>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Mengatur jeda waktu hidup atau mati (ON-Delay, OFF-Delay, Flashing, dll.) secara presisi tanpa membeli relay timer tambahan.
+                        Membandingkan tegangan sensor analog <strong>0–10V DC</strong> (misal suhu atau level air) dengan nilai ambang (<em>setpoint</em>). Contoh: menyalakan kipas jika suhu &gt; 40&deg;C.
                     </p>
                 </div>
 
-                <!-- Card 2 -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center mb-4">
-                        <i data-lucide="hash" class="w-6 h-6"></i>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow space-y-2">
+                    <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-2">
+                        <i data-lucide="clock" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Pencacahan (Counter)</h3>
+                    <h4 class="font-bold text-slate-900 text-lg">Time Switch (Clock)</h4>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Menghitung jumlah pulsa atau objek yang melewati sensor (naik atau turun) untuk kebutuhan pengemasan atau batching.
+                        Menggunakan <em>Real Time Clock</em> (RTC) internal untuk menyalakan/mematikan beban otomatis berdasarkan <strong>jam &amp; hari</strong>, misalnya lampu jalan atau bel sekolah.
                     </p>
                 </div>
 
-                <!-- Card 3 -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center mb-4">
-                        <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow space-y-2">
+                    <div class="w-11 h-11 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center mb-2">
+                        <i data-lucide="message-square-text" class="w-6 h-6"></i>
                     </div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Penjadwalan (Time Switch)</h3>
+                    <h4 class="font-bold text-slate-900 text-lg">Text &amp; LCD Backlight</h4>
                     <p class="text-sm text-slate-600 leading-relaxed">
-                        Memiliki Real Time Clock (RTC) untuk menyalakan/mematikan peralatan berdasarkan jam, hari, minggu, atau bulan secara otomatis.
-                    </p>
-                </div>
-
-                <!-- Card 4 -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4">
-                        <i data-lucide="activity" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Komparator Analog</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Membaca sinyal sensor analog 0-10V DC (seperti suhu, tekanan, atau level air) dan membandingkannya dengan nilai batas tertentu.
-                    </p>
-                </div>
-
-                <!-- Card 5 -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
-                        <i data-lucide="workflow" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Kontrol Logika & Interlock</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Menjalankan logika AND, OR, NOT, Latching, serta sistem pengaman interlock agar dua proses yang berlawanan tidak bekerja bersamaan.
-                    </p>
-                </div>
-
-                <!-- Card 6 -->
-                <div class="bg-white p-6 rounded-2xl border border-slate-200 hover:shadow-md transition-shadow">
-                    <div class="w-11 h-11 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center mb-4">
-                        <i data-lucide="monitor" class="w-6 h-6"></i>
-                    </div>
-                    <h3 class="font-bold text-lg text-slate-900 mb-2">Teks & Alarm Layar LCD</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        Menampilkan pesan peringatan, status mesin, atau instruksi operator langsung di layar LCD backlit bawaan perangkat.
+                        Menampilkan pesan teks khusus, status mesin, atau peringatan gangguan pada <strong>layar LCD Zelio</strong> sekaligus menyalakan lampu latar (<em>backlight</em>) agar mudah dibaca operator.
                     </p>
                 </div>
             </div>
@@ -2579,6 +2989,413 @@
             p6UpdateUI();
         }
         p6UpdateUI();
+
+        // ===== SIMULASI VISUAL COUNTER COMPARATOR (V1) =====
+        const ccState = { c1: 5, c2: 5, op: '=' };
+        const ccOpSymbols = { '=': '=', '!=': '≠', '>': '>', '>=': '≥', '<': '<', '<=': '≤' };
+
+        function ccEval(c1, c2, op) {
+            if (op === '=') return c1 === c2;
+            if (op === '!=') return c1 !== c2;
+            if (op === '>') return c1 > c2;
+            if (op === '>=') return c1 >= c2;
+            if (op === '<') return c1 < c2;
+            if (op === '<=') return c1 <= c2;
+            return false;
+        }
+
+        function ccUpdateUI() {
+            const { c1, c2, op } = ccState;
+            const sym = ccOpSymbols[op] || '=';
+            const isTrue = ccEval(c1, c2, op);
+
+            const valC1 = document.getElementById('cc-val-c1');
+            const valC2 = document.getElementById('cc-val-c2');
+            const svgC1 = document.getElementById('cc-svg-c1');
+            const svgC2 = document.getElementById('cc-svg-c2');
+            const svgOp = document.getElementById('cc-svg-op');
+            const ldOp = document.getElementById('cc-ld-op');
+            const beam = document.getElementById('cc-beam');
+            const badge = document.getElementById('cc-svg-badge');
+            const result = document.getElementById('cc-svg-result');
+            const ldContact = document.getElementById('cc-ld-contact');
+            const ldWire = document.getElementById('cc-ld-wire');
+            const ldCoil = document.getElementById('cc-ld-coil');
+            const ldOut = document.getElementById('cc-ld-out');
+            const statusQ1 = document.getElementById('cc-status-q1');
+
+            if (valC1) valC1.textContent = c1;
+            if (valC2) valC2.textContent = c2;
+            if (svgC1) svgC1.textContent = c1;
+            if (svgC2) svgC2.textContent = c2;
+            if (svgOp) svgOp.textContent = sym;
+            if (ldOp) ldOp.textContent = sym;
+
+            // Miringkan lengan timbangan sesuai perbandingan C1 dan C2
+            if (beam) {
+                const diff = Math.max(-12, Math.min(12, (c2 - c1) * 2.5));
+                beam.setAttribute('transform', `rotate(${diff}, 210, 76)`);
+            }
+
+            if (badge) badge.setAttribute('fill', isTrue ? '#22c55e' : '#ef4444');
+            if (result) result.textContent = `${c1} ${sym} ${c2}  (${isTrue ? 'BENAR / V1 ON' : 'SALAH / V1 OFF'})`;
+
+            // Reaksi mini Ladder Diagram
+            if (ldContact) {
+                ldContact.setAttribute('y2', isTrue ? '30' : '18');
+                ldContact.setAttribute('stroke', isTrue ? '#ef4444' : '#0f172a');
+            }
+            if (ldWire) ldWire.setAttribute('stroke', isTrue ? '#ef4444' : '#0f172a');
+            if (ldOut) ldOut.setAttribute('stroke', isTrue ? '#ef4444' : '#0f172a');
+            if (ldCoil) ldCoil.setAttribute('fill', isTrue ? '#22c55e' : '#ffffff');
+
+            if (statusQ1) {
+                statusQ1.textContent = isTrue ? 'ON (BENAR)' : 'OFF (SALAH)';
+                statusQ1.className = isTrue
+                    ? 'px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/50'
+                    : 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/50';
+            }
+
+            // Highlight tombol operator yang dipilih
+            document.querySelectorAll('.cc-op-btn').forEach(btn => {
+                if (btn.dataset.op === op) {
+                    btn.className = 'cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-amber-500 text-slate-950 transition';
+                } else {
+                    btn.className = 'cc-op-btn py-2 rounded-lg font-mono font-bold text-sm bg-slate-700 hover:bg-slate-600 text-white transition';
+                }
+            });
+        }
+
+        function ccChange(target, delta) {
+            ccState[target] = Math.max(0, Math.min(20, ccState[target] + delta));
+            ccUpdateUI();
+        }
+
+        function ccSetOp(op) {
+            ccState.op = op;
+            ccUpdateUI();
+        }
+
+        ccUpdateUI();
+
+        // ===== SIMULASI VISUAL TIMER (T1) =====
+        const tmrState = {
+            mode: 'ON',       // 'ON', 'OFF', 'FLASH'
+            input: false,
+            output: false,
+            elapsed: 0,
+            setpoint: 3.0,
+            interval: null
+        };
+
+        const tmrAppDescriptions = {
+            ON: '<strong>ON-Delay (Mode A):</strong> Menunda motor menyala selama beberapa detik setelah tombol Start ditekan (misal: peringatan sirene sebelum mesin berputar).',
+            OFF: '<strong>OFF-Delay (Mode C):</strong> Output <code>Q1</code> langsung menyala saat input aktif, lalu tetap menyala beberapa detik setelah input dimatikan (misal: lampu tangga atau kipas pendingin).',
+            FLASH: '<strong>Flashing (Mode L):</strong> Output <code>Q1</code> berkedip nyala-mati secara bergantian sesuai interval waktu selama input aktif (misal: lampu peringatan bahaya).'
+        };
+
+        function tmrUpdateUI() {
+            const dispVal = document.getElementById('tmr-display-val');
+            const dispSet = document.getElementById('tmr-display-set');
+            const modeBadge = document.getElementById('tmr-mode-badge');
+            const progBar = document.getElementById('tmr-progress-bar');
+            const trigBtn = document.getElementById('tmr-trigger-btn');
+            const statusQ1 = document.getElementById('tmr-status-q1');
+            const ldContact = document.getElementById('tmr-ld-contact');
+            const ldWire = document.getElementById('tmr-ld-wire');
+            const ldCoil = document.getElementById('tmr-ld-coil');
+            const ldOut = document.getElementById('tmr-ld-out');
+            const appDesc = document.getElementById('tmr-app-desc');
+
+            if (dispVal) dispVal.textContent = `${tmrState.elapsed.toFixed(1)}s`;
+            if (dispSet) dispSet.textContent = tmrState.setpoint.toFixed(1);
+            if (modeBadge) {
+                const labels = { ON: 'MODE: ON-DELAY', OFF: 'MODE: OFF-DELAY', FLASH: 'MODE: FLASHING' };
+                modeBadge.textContent = labels[tmrState.mode];
+            }
+            if (appDesc) appDesc.innerHTML = tmrAppDescriptions[tmrState.mode];
+            if (progBar) {
+                const pct = Math.max(0, Math.min(100, (tmrState.elapsed / tmrState.setpoint) * 100));
+                progBar.style.width = `${pct}%`;
+            }
+            if (trigBtn) {
+                trigBtn.textContent = `I1 (Trigger TT): ${tmrState.input ? 'ON' : 'OFF'}`;
+                trigBtn.className = tmrState.input
+                    ? 'col-span-2 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm shadow transition active:scale-95'
+                    : 'col-span-2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-sm shadow transition active:scale-95';
+            }
+
+            if (ldContact) {
+                ldContact.setAttribute('y2', tmrState.output ? '30' : '18');
+                ldContact.setAttribute('stroke', tmrState.output ? '#ef4444' : '#0f172a');
+            }
+            if (ldWire) ldWire.setAttribute('stroke', tmrState.output ? '#ef4444' : '#0f172a');
+            if (ldOut) ldOut.setAttribute('stroke', tmrState.output ? '#ef4444' : '#0f172a');
+            if (ldCoil) ldCoil.setAttribute('fill', tmrState.output ? '#22c55e' : '#ffffff');
+
+            if (statusQ1) {
+                statusQ1.textContent = tmrState.output ? 'ON (AKTIF)' : 'OFF (MENUNGGU)';
+                statusQ1.className = tmrState.output
+                    ? 'px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/50'
+                    : 'px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600';
+            }
+        }
+
+        function tmrStopInterval() {
+            if (tmrState.interval) {
+                clearInterval(tmrState.interval);
+                tmrState.interval = null;
+            }
+        }
+
+        function tmrTick() {
+            if (tmrState.mode === 'ON') {
+                if (tmrState.input) {
+                    if (tmrState.elapsed < tmrState.setpoint) {
+                        tmrState.elapsed = Math.min(tmrState.setpoint, +(tmrState.elapsed + 0.1).toFixed(1));
+                    }
+                    if (tmrState.elapsed >= tmrState.setpoint) {
+                        tmrState.output = true;
+                        tmrStopInterval();
+                    }
+                }
+            } else if (tmrState.mode === 'OFF') {
+                if (!tmrState.input) {
+                    if (tmrState.elapsed < tmrState.setpoint) {
+                        tmrState.elapsed = Math.min(tmrState.setpoint, +(tmrState.elapsed + 0.1).toFixed(1));
+                    }
+                    if (tmrState.elapsed >= tmrState.setpoint) {
+                        tmrState.output = false;
+                        tmrStopInterval();
+                    }
+                }
+            } else if (tmrState.mode === 'FLASH') {
+                if (tmrState.input) {
+                    tmrState.elapsed = +(tmrState.elapsed + 0.1).toFixed(1);
+                    if (tmrState.elapsed >= tmrState.setpoint) {
+                        tmrState.elapsed = 0;
+                        tmrState.output = !tmrState.output;
+                    }
+                }
+            }
+            tmrUpdateUI();
+        }
+
+        function tmrToggleInput() {
+            tmrState.input = !tmrState.input;
+            tmrStopInterval();
+
+            if (tmrState.mode === 'ON') {
+                if (tmrState.input) {
+                    tmrState.elapsed = 0;
+                    tmrState.output = false;
+                    tmrState.interval = setInterval(tmrTick, 100);
+                } else {
+                    tmrState.elapsed = 0;
+                    tmrState.output = false;
+                }
+            } else if (tmrState.mode === 'OFF') {
+                if (tmrState.input) {
+                    tmrState.elapsed = 0;
+                    tmrState.output = true;
+                } else {
+                    tmrState.elapsed = 0;
+                    tmrState.output = true;
+                    tmrState.interval = setInterval(tmrTick, 100);
+                }
+            } else if (tmrState.mode === 'FLASH') {
+                if (tmrState.input) {
+                    tmrState.elapsed = 0;
+                    tmrState.output = true;
+                    tmrState.interval = setInterval(tmrTick, 100);
+                } else {
+                    tmrState.elapsed = 0;
+                    tmrState.output = false;
+                }
+            }
+            tmrUpdateUI();
+        }
+
+        function tmrSetMode(mode) {
+            tmrState.mode = mode;
+            tmrReset();
+            document.querySelectorAll('.tmr-mode-btn').forEach(btn => {
+                btn.className = 'tmr-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-200 transition';
+            });
+            const activeBtn = document.getElementById(`tmr-mode-${mode}`);
+            if (activeBtn) {
+                activeBtn.className = 'tmr-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm transition';
+            }
+            tmrUpdateUI();
+        }
+
+        function tmrSetDuration(v) {
+            const parsed = parseFloat(v);
+            tmrState.setpoint = Math.max(1, Math.min(15, isNaN(parsed) ? 3 : parsed));
+            tmrReset();
+        }
+
+        function tmrReset() {
+            tmrStopInterval();
+            tmrState.input = false;
+            tmrState.output = false;
+            tmrState.elapsed = 0;
+            tmrUpdateUI();
+        }
+
+        tmrUpdateUI();
+
+        // ===== SIMULASI VISUAL COUNTER (C1) =====
+        const cntState = { val: 0, target: 5, dir: 'UP' };
+
+        function cntUpdateUI() {
+            const { val, target, dir } = cntState;
+            const reached = val >= target;
+
+            const dispVal = document.getElementById('cnt-display-val');
+            const dispTarget = document.getElementById('cnt-display-target');
+            const modeBadge = document.getElementById('cnt-mode-badge');
+            const dirBtn = document.getElementById('cnt-dir-btn');
+            const progBar = document.getElementById('cnt-progress-bar');
+            const ldContact = document.getElementById('cnt-ld-contact');
+            const ldWire = document.getElementById('cnt-ld-wire');
+            const ldCoil = document.getElementById('cnt-ld-coil');
+            const ldOut = document.getElementById('cnt-ld-out');
+            const statusQ1 = document.getElementById('cnt-status-q1');
+
+            if (dispVal) dispVal.textContent = String(val).padStart(3, '0');
+            if (dispTarget) dispTarget.textContent = target;
+            if (modeBadge) {
+                modeBadge.textContent = dir === 'UP' ? 'MODE: COUNT UP (NAIK)' : 'MODE: COUNT DOWN (TURUN)';
+                modeBadge.className = dir === 'UP'
+                    ? 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                    : 'px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/40';
+            }
+            if (dirBtn) dirBtn.textContent = dir === 'UP' ? 'DC: UP (Naik)' : 'DC: DOWN (Turun)';
+            if (progBar) {
+                const pct = Math.max(0, Math.min(100, (val / target) * 100));
+                progBar.style.width = `${pct}%`;
+            }
+
+            if (ldContact) {
+                ldContact.setAttribute('y2', reached ? '30' : '18');
+                ldContact.setAttribute('stroke', reached ? '#ef4444' : '#0f172a');
+            }
+            if (ldWire) ldWire.setAttribute('stroke', reached ? '#ef4444' : '#0f172a');
+            if (ldOut) ldOut.setAttribute('stroke', reached ? '#ef4444' : '#0f172a');
+            if (ldCoil) ldCoil.setAttribute('fill', reached ? '#22c55e' : '#ffffff');
+
+            if (statusQ1) {
+                statusQ1.textContent = reached ? 'ON (TARGET TERCAPAI)' : 'OFF (BELUM TERCAPAI)';
+                statusQ1.className = reached
+                    ? 'px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/50'
+                    : 'px-3 py-1 rounded-full text-xs font-bold bg-slate-700 text-slate-300 border border-slate-600';
+            }
+        }
+
+        function cntPulse() {
+            if (cntState.dir === 'UP') {
+                cntState.val = Math.min(999, cntState.val + 1);
+            } else {
+                cntState.val = Math.max(0, cntState.val - 1);
+            }
+            cntUpdateUI();
+        }
+
+        function cntToggleDir() {
+            cntState.dir = cntState.dir === 'UP' ? 'DOWN' : 'UP';
+            cntUpdateUI();
+        }
+
+        function cntReset() {
+            cntState.val = 0;
+            cntUpdateUI();
+        }
+
+        function cntSetTarget(v) {
+            const parsed = parseInt(v, 10);
+            cntState.target = Math.max(1, Math.min(50, isNaN(parsed) ? 5 : parsed));
+            cntUpdateUI();
+        }
+
+        cntUpdateUI();
+
+        // ===== SIMULASI VISUAL STUDI KASUS 1 (MONITORING PARKIR / RUANGAN) =====
+        const sk1 = { c1: 0, c2: 0 };
+
+        function sk1UpdateUI() {
+            const diff = sk1.c1 - sk1.c2;
+            const isEmpty = sk1.c1 === sk1.c2;
+            const isOccupied = sk1.c1 > sk1.c2;
+            const isFull = diff >= 6;
+
+            const c1El = document.getElementById('sk1-c1');
+            const c2El = document.getElementById('sk1-c2');
+            const badge = document.getElementById('sk1-badge');
+            const q1Lamp = document.getElementById('sk1-q1-lamp');
+            const q2Lamp = document.getElementById('sk1-q2-lamp');
+            const q3Lamp = document.getElementById('sk1-q3-lamp');
+            const slotsEl = document.getElementById('sk1-slots');
+
+            if (c1El) c1El.textContent = sk1.c1;
+            if (c2El) c2El.textContent = sk1.c2;
+
+            if (badge) {
+                if (isEmpty) {
+                    badge.textContent = 'Q1 ON • RUANGAN KOSONG';
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-green-500/20 text-green-400 border border-green-500/50';
+                } else if (isFull) {
+                    badge.textContent = `Q2 & Q3 ON • PARKIR PENUH (${diff}/6)`;
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-400 border border-red-500/50 animate-pulse';
+                } else if (isOccupied) {
+                    badge.textContent = `Q2 ON • TERISI (${diff} UNIT)`;
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/50';
+                } else {
+                    badge.textContent = `PERINGATAN: C2 > C1 (${diff})`;
+                    badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-rose-500/20 text-rose-400 border border-rose-500/50 animate-pulse';
+                }
+            }
+
+            if (q1Lamp) {
+                q1Lamp.className = isEmpty
+                    ? 'w-5 h-5 rounded-full bg-green-500 shadow-[0_0_10px_#22c55e] mb-1 transition-all'
+                    : 'w-5 h-5 rounded-full bg-green-900/40 border border-slate-500 mb-1 transition-all';
+            }
+            if (q2Lamp) {
+                q2Lamp.className = isOccupied
+                    ? 'w-5 h-5 rounded-full bg-amber-400 shadow-[0_0_10px_#f59e0b] mb-1 transition-all'
+                    : 'w-5 h-5 rounded-full bg-amber-900/40 border border-slate-500 mb-1 transition-all';
+            }
+            if (q3Lamp) {
+                q3Lamp.className = isFull
+                    ? 'w-5 h-5 rounded-full bg-red-500 shadow-[0_0_10px_#ef4444] mb-1 transition-all'
+                    : 'w-5 h-5 rounded-full bg-red-900/40 border border-slate-500 mb-1 transition-all';
+            }
+
+            if (slotsEl) {
+                const maxShow = 6;
+                const filled = Math.max(0, Math.min(maxShow, diff));
+                let html = '';
+                for (let i = 0; i < maxShow; i++) {
+                    const active = i < filled;
+                    html += `
+                        <div class="h-16 rounded-xl border-2 flex flex-col items-center justify-center transition-all duration-200 ${active ? 'bg-amber-500/20 border-amber-400 text-amber-300' : 'bg-slate-800/70 border-slate-700 border-dashed text-slate-600'}">
+                            <span class="text-xl">${active ? '🚗' : '·'}</span>
+                            <span class="text-[9px] font-mono font-bold mt-0.5">S${i + 1}</span>
+                        </div>`;
+                }
+                slotsEl.innerHTML = html;
+            }
+        }
+
+        function sk1Action(act) {
+            if (act === 'in') sk1.c1 += 1;
+            else if (act === 'out') sk1.c2 += 1;
+            else if (act === 'reset') { sk1.c1 = 0; sk1.c2 = 0; }
+            sk1UpdateUI();
+        }
+
+        sk1UpdateUI();
     </script>
 </body>
 </html>
