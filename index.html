@@ -2237,6 +2237,340 @@
                             <p>&bull; Saat <strong>Emergency</strong> ditekan: sistem berhenti dan lampu <strong>berkedip tiap 1 detik</strong>. Saat direset, sistem <strong>melanjutkan proses (tidak mengulang dari awal)</strong>.</p>
                             <p>&bull; Saat <strong>Overload</strong> bekerja: sistem berhenti dan lampu <strong>menyala terus</strong>. Saat direset, sistem <strong>melanjutkan proses</strong> dan lampu padam.</p>
                         </div>
+
+                        <!-- Sub-Menu Pengalamatan I/O PLC Omron CP1L (Program 7) -->
+                        <div class="border border-slate-200 rounded-2xl overflow-hidden bg-white shadow-sm">
+                            <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                                <div>
+                                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">Sub-Menu: Pengalamatan I/O — PLC Omron CP1L</h4>
+                                    <p class="text-[11px] text-slate-500">CX-Programmer &bull; Input <code>0.xx</code>, Output <code>100.xx</code>, dan Memori Retentive (<code>D</code> / <code>H</code>)</p>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 bg-slate-200/80 p-1 rounded-lg text-xs font-semibold">
+                                    <button id="p7-io-tab-in" onclick="switchP7IoTab('in')" class="px-3 py-1.5 rounded-md bg-violet-600 text-white shadow-sm transition">Input (0.00–0.05)</button>
+                                    <button id="p7-io-tab-out" onclick="switchP7IoTab('out')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">Output (100.00–100.04)</button>
+                                    <button id="p7-io-tab-mem" onclick="switchP7IoTab('mem')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">Memori (D / W / P_1s)</button>
+                                    <button id="p7-io-tab-algo" onclick="switchP7IoTab('algo')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">Alur Logika</button>
+                                    <button id="p7-io-tab-ld" onclick="switchP7IoTab('ld')" class="px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition">Ladder Diagram (CX-Programmer)</button>
+                                </div>
+                            </div>
+
+                            <!-- Tabel Input PLC Omron CP1L -->
+                            <div id="p7-io-content-in" class="overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                                            <th class="py-2.5 px-4 font-semibold w-24">Alamat</th>
+                                            <th class="py-2.5 px-4 font-semibold">Simbol</th>
+                                            <th class="py-2.5 px-4 font-semibold">Tipe</th>
+                                            <th class="py-2.5 px-4 font-semibold">Fungsi pada Sistem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">0.00</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">PB_ISI_A</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">NO</span></td>
+                                            <td class="py-2.5 px-4">Tambah 1 liter Cat A (gunakan <em>Up-Differentiation</em> <code>@</code>)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">0.01</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">PB_ISI_B</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">NO</span></td>
+                                            <td class="py-2.5 px-4">Tambah 1 liter Cat B (gunakan <em>Up-Differentiation</em> <code>@</code>)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">0.02</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">PB_START</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">NO</span></td>
+                                            <td class="py-2.5 px-4">Mulai proses pengadukan (jika rasio <code>2:3</code> &amp; &le; 30 L valid)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">0.03</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">PB_OUT</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">NO</span></td>
+                                            <td class="py-2.5 px-4">Reset Takaran / Keran <strong>OUT</strong> (<code>MOV &amp;0 D0</code> &amp; <code>MOV &amp;0 D1</code>)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">0.04</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">PB_EMG</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">NC</span></td>
+                                            <td class="py-2.5 px-4">Tombol <strong>Emergency Stop</strong> (aktif <code>OFF</code> saat ditekan)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">0.05</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">OL_TOR</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">NC</span></td>
+                                            <td class="py-2.5 px-4"><strong>Thermal Overload Relay</strong> (aktif <code>OFF</code> saat trip)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Tabel Output PLC Omron CP1L -->
+                            <div id="p7-io-content-out" class="hidden overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                                            <th class="py-2.5 px-4 font-semibold w-24">Alamat</th>
+                                            <th class="py-2.5 px-4 font-semibold">Simbol</th>
+                                            <th class="py-2.5 px-4 font-semibold">Beban</th>
+                                            <th class="py-2.5 px-4 font-semibold">Fungsi pada Sistem</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">100.00</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">K_FWD</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800 text-[11px] font-bold">Kontaktor</span></td>
+                                            <td class="py-2.5 px-4">Kontaktor Forward — motor pengaduk <code>M 3~</code> putar <strong>Kanan</strong></td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">100.01</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">K_REV</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-green-100 text-green-800 text-[11px] font-bold">Kontaktor</span></td>
+                                            <td class="py-2.5 px-4">Kontaktor Reverse — motor pengaduk <code>M 3~</code> putar <strong>Kiri</strong></td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">100.02</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">LAMP_A</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[11px] font-bold">Lamp A</span></td>
+                                            <td class="py-2.5 px-4">Indikator pengisian / katup <strong>Cat A</strong></td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">100.03</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">LAMP_B</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[11px] font-bold">Lamp B</span></td>
+                                            <td class="py-2.5 px-4">Indikator pengisian / katup <strong>Cat B</strong></td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">100.04</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">LAMP_FAULT</td>
+                                            <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[11px] font-bold">Lamp Fault</span></td>
+                                            <td class="py-2.5 px-4">Indikator gangguan: <strong>kedip 1 dtk</strong> (EMG) / <strong>ON terus</strong> (OL)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Tabel Memori Internal & Flag Sistem PLC Omron CP1L -->
+                            <div id="p7-io-content-mem" class="hidden overflow-x-auto">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-50 border-b border-slate-200 text-[11px] uppercase tracking-wider text-slate-500">
+                                            <th class="py-2.5 px-4 font-semibold w-24">Alamat</th>
+                                            <th class="py-2.5 px-4 font-semibold">Simbol</th>
+                                            <th class="py-2.5 px-4 font-semibold">Jenis Memori</th>
+                                            <th class="py-2.5 px-4 font-semibold">Keterangan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-100 text-slate-700">
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">D0</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">VOL_A</td>
+                                            <td class="py-2.5 px-4">Data Mem (Retentive)</td>
+                                            <td class="py-2.5 px-4">Jumlah liter Cat A</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">D1</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">VOL_B</td>
+                                            <td class="py-2.5 px-4">Data Mem (Retentive)</td>
+                                            <td class="py-2.5 px-4">Jumlah liter Cat B</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">D2</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">VOL_TOTAL</td>
+                                            <td class="py-2.5 px-4">Data Mem (Retentive)</td>
+                                            <td class="py-2.5 px-4">Hasil <code>+ D0 D1 D2</code> (Total liter / target siklus)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">D3</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">SIKLUS_DONE</td>
+                                            <td class="py-2.5 px-4">Data Mem (Retentive)</td>
+                                            <td class="py-2.5 px-4">Penghitung siklus bolak-balik (<code>@++ D3</code> tiap akhir CCW)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">D10 / D11</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">H_A3 / H_B2</td>
+                                            <td class="py-2.5 px-4">Data Mem</td>
+                                            <td class="py-2.5 px-4"><code>* D0 &amp;3 D10</code> dan <code>* D1 &amp;2 D11</code> (cek rasio <code>2:3</code>)</td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">W0.00</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">M_SIAP_OP</td>
+                                            <td class="py-2.5 px-4">Work Bit</td>
+                                            <td class="py-2.5 px-4"><code>ON</code> (Siap Operasi) jika <code>D2 &gt; 0</code>, <code>D2 &le; 30</code>, dan <code>D10 = D11</code></td>
+                                        </tr>
+                                        <tr class="hover:bg-slate-50">
+                                            <td class="py-2.5 px-4 font-mono font-bold text-violet-700">P_1s</td>
+                                            <td class="py-2.5 px-4 font-mono font-semibold">Clock 1 s</td>
+                                            <td class="py-2.5 px-4">System Flag</td>
+                                            <td class="py-2.5 px-4">Pulsa kedip 1 detik bawaan Omron CP1L untuk lampu EMG</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Tab Alur Logika (CX-Programmer Omron CP1L) -->
+                            <div id="p7-io-content-algo" class="hidden p-5 space-y-4 text-xs sm:text-sm text-slate-700 bg-slate-50/60">
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5">
+                                    <h5 class="font-bold text-violet-800">1. Hitung Takaran Cairan A &amp; B (Tanpa Batas SV)</h5>
+                                    <p>Setiap kali tombol ditekan, nilai di DM bertambah 1 liter tanpa dibatasi nilai maksimal di awal:</p>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li><strong>Tombol ISI A (`0.00`):</strong> memicu <code class="font-mono font-bold text-violet-700">@++ D0</code> (menyimpan jumlah liter A).</li>
+                                        <li><strong>Tombol ISI B (`0.01`):</strong> memicu <code class="font-mono font-bold text-violet-700">@++ D1</code> (menyimpan jumlah liter B).</li>
+                                        <li><strong>Tombol Reset Takaran (`0.03`):</strong> jika salah input / over kapasitas, memicu <code class="font-mono font-bold text-rose-700">MOV &amp;0 D0</code> dan <code class="font-mono font-bold text-rose-700">MOV &amp;0 D1</code>.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5">
+                                    <h5 class="font-bold text-violet-800">2. Validasi Perbandingan 2:3 &amp; Kapasitas Maksimal 30 Liter</h5>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li><strong>Hitung Total Cairan (`D2`):</strong> <code class="font-mono font-bold text-violet-700">+ D0 D1 D2</code> (<em>A + B = Total</em>).</li>
+                                        <li><strong>Cek Batas Kapasitas (&le; 30 L &amp; tidak kosong):</strong> pasang kontak komparasi seri <code class="font-mono font-bold text-violet-700">&gt; D2 &amp;0</code> dan <code class="font-mono font-bold text-violet-700">&lt;= D2 &amp;30</code>.</li>
+                                        <li><strong>Cek Perbandingan A : B = 2 : 3 (perkalian silang):</strong> hitung <code class="font-mono font-bold text-violet-700">* D0 &amp;3 D10</code> dan <code class="font-mono font-bold text-violet-700">* D1 &amp;2 D11</code>, lalu pasang kontak <code class="font-mono font-bold text-violet-700">= D10 D11</code>.</li>
+                                        <li>Jika semua syarat aktif bersamaan, nyalakan bit internal <code class="font-mono font-bold text-emerald-700">W0.00</code> (<strong>Siap Operasi</strong>) untuk mengizinkan tombol Start (`0.02`) bekerja.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5">
+                                    <h5 class="font-bold text-violet-800">3. Hitung Putaran Bolak-Balik Pengaduk (Dinamis)</h5>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li>Buat siklus 1 kali bolak-balik: <strong>Motor CW (`100.00`)</strong> selama <em>t</em> detik &rarr; jeda singkat &rarr; <strong>Motor CCW (`100.01`)</strong> selama <em>t</em> detik.</li>
+                                        <li>Setiap akhir 1 siklus (saat timer CCW selesai), picu <code class="font-mono font-bold text-violet-700">@++ D3</code> dan reset timer siklus untuk mengulang putaran berikutnya.</li>
+                                        <li>Pasang kontak komparasi <code class="font-mono font-bold text-violet-700">&lt; D3 D2</code> di jalur kerja motor. Begitu <code class="font-mono font-bold text-emerald-700">= D3 D2</code>, motor berhenti dan proses selesai.</li>
+                                    </ul>
+                                </div>
+
+                                <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-1.5">
+                                    <h5 class="font-bold text-violet-800">4. Logika Emergency &amp; Overload (Tidak Mengulang dari Awal)</h5>
+                                    <ul class="list-disc pl-5 space-y-1">
+                                        <li><strong>Data Tidak Hilang:</strong> Memori DM (<code class="font-mono font-bold">D0, D1, D2, D3</code>) di PLC Omron bersifat <em>retentive</em>. Pastikan kontak Emergency (`0.04`) dan Overload (`0.05`) hanya memutus output motor/katup dan timer berjalan, bukan memicu <code class="font-mono font-bold text-rose-700">MOV &amp;0</code>.</li>
+                                        <li><strong>Lampu Emergency (`100.04`):</strong> gunakan bit internal <code class="font-mono font-bold text-rose-700">P_1s</code> (pulsa kedip 1 detik) agar lampu berkedip.</li>
+                                        <li><strong>Lampu Overload (`100.04`):</strong> nyalakan lampu secara langsung (<em>steady</em> / menyala terus).</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Tab Visual Ladder Diagram Omron CX-Programmer -->
+                            <div id="p7-io-content-ld" class="hidden p-4 sm:p-5 space-y-5 bg-slate-100 text-xs sm:text-sm">
+                                <div class="bg-amber-50 border border-amber-300 rounded-xl p-3 text-xs text-amber-900">
+                                    <strong>Catatan CX-Programmer:</strong> Semua nilai konstan matematika/komparasi memakai awalan <code>&amp;</code> (Unsigned Decimal / Binary) dan semua timer <code>TIM</code> memakai <code>#</code> (BCD). Gunakan <code>TIMX</code> jika ingin timer memakai <code>&amp;</code>.
+                                </div>
+
+                                <!-- Tabel Ringkasan Pemetaan Alamat Ladder -->
+                                <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
+                                    <div class="bg-slate-800 text-white px-4 py-2 text-xs font-bold">1. Pemetaan Alamat (I/O &amp; Memori)</div>
+                                    <div class="overflow-x-auto">
+                                        <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
+                                            <thead>
+                                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
+                                                    <th class="py-2 px-3 font-semibold">Kategori</th>
+                                                    <th class="py-2 px-3 font-semibold">Alamat</th>
+                                                    <th class="py-2 px-3 font-semibold">Keterangan</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="divide-y divide-slate-100 text-slate-700 font-mono">
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.00</td><td class="py-1.5 px-3 font-sans">Tombol ISI Cairan A</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.01</td><td class="py-1.5 px-3 font-sans">Tombol ISI Cairan B</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.02</td><td class="py-1.5 px-3 font-sans">Tombol START Proses</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.03</td><td class="py-1.5 px-3 font-sans">Tombol RESET Takaran (jika salah input)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.04</td><td class="py-1.5 px-3 font-sans">Tombol EMERGENCY (NC di panel / sesuai wiring)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.05</td><td class="py-1.5 px-3 font-sans">Kontak OVERLOAD (TOR)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.00</td><td class="py-1.5 px-3 font-sans">Motor Pengaduk CW (Putar Kanan)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.01</td><td class="py-1.5 px-3 font-sans">Motor Pengaduk CCW (Putar Kiri)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.02</td><td class="py-1.5 px-3 font-sans">Katup OUT (Kuras Tangki)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.03</td><td class="py-1.5 px-3 font-sans">Lampu Indikator Gangguan</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.00</td><td class="py-1.5 px-3 font-sans">Flag Syarat Terpenuhi (2:3 &amp; &le; 30 L)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.01</td><td class="py-1.5 px-3 font-sans">Status Sistem Jalan (Run Latch)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.02</td><td class="py-1.5 px-3 font-sans">Status Proses Aduk Selesai</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D0 / D1</td><td class="py-1.5 px-3 font-sans">Jumlah Cairan A (liter) / Cairan B (liter)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D2 / D3</td><td class="py-1.5 px-3 font-sans">Total Cairan (A+B) / Hitungan Putaran Bolak-Balik</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D10 / D11</td><td class="py-1.5 px-3 font-sans">Memori bantu perkalian perbandingan (3A &amp; 2B)</td></tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+
+                                <!-- Visual Rung Ladder Diagram (CX-Programmer Style) -->
+                                <div class="bg-white border-2 border-slate-400 rounded-xl overflow-hidden shadow-inner">
+                                    <div class="bg-[#0b3d91] text-white px-4 py-2 text-xs font-bold flex items-center justify-between">
+                                        <span>CX-Programmer — [Section1 : Ladder Diagram Program 7]</span>
+                                        <span class="font-mono text-[10px] bg-white/20 px-2 py-0.5 rounded">CP1L</span>
+                                    </div>
+                                    <div class="p-3 sm:p-4 overflow-x-auto bg-white font-mono text-[11px] leading-snug text-slate-900 space-y-3">
+                                        <!-- Rung 0 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 0 — Isi Cairan A (+1 Liter, Rising Edge @)</div>
+                                            <pre class="whitespace-pre">|---[ 0.00 ]---[ /W0.01 ]-------------------------[ @++ D0 ]---|</pre>
+                                        </div>
+                                        <!-- Rung 1 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 1 — Isi Cairan B (+1 Liter, Rising Edge @)</div>
+                                            <pre class="whitespace-pre">|---[ 0.01 ]---[ /W0.01 ]-------------------------[ @++ D1 ]---|</pre>
+                                        </div>
+                                        <!-- Rung 2 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 2 — Reset Takaran Awal (Saat Tidak Mengaduk)</div>
+                                            <pre class="whitespace-pre">|---[ 0.03 ]---[ /W0.01 ]---+---------------------[ MOV &amp;0 D0 ]|
+|                           +---------------------[ MOV &amp;0 D1 ]|
+|                           +---------------------[ MOV &amp;0 D3 ]|</pre>
+                                        </div>
+                                        <!-- Rung 3 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 3 — Hitung Total &amp; Perkalian Silang (Real-Time)</div>
+                                            <pre class="whitespace-pre">|---[ P_On ]---+----------------------------------[ + D0 D1 D2 ]|
+|              +----------------------------------[ * D0 &amp;3 D10]|
+|              +----------------------------------[ * D1 &amp;2 D11]|</pre>
+                                        </div>
+                                        <!-- Rung 4 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 4 — Cek Syarat Siap Operasi (2:3 &amp; &le; 30 L)</div>
+                                            <pre class="whitespace-pre">|---[ &gt; D2 &amp;0 ]---[ &lt;= D2 &amp;30 ]---[ = D10 D11 ]-----( W0.00 )--|</pre>
+                                        </div>
+                                        <!-- Rung 5 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 5 — Start, Self-Holding, Emergency &amp; Overload (Resume-Safe)</div>
+                                            <pre class="whitespace-pre">|--+--[ 0.02 ]---[ W0.00 ]--+---[ /0.04 ]---[ /0.05 ]---[ /W0.02 ]---( W0.01 )--|
+|  +--[ W0.01 ]-------------+                                                    |
+|  *Catatan: Jika E-Stop fisik NC membuka saat ditekan, ganti /0.04 -&gt; 0.04.     |</pre>
+                                        </div>
+                                        <!-- Rung 6 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 6 — Timer Siklus Bolak-Balik (CW 3s → Jeda 1s → CCW 3s → Jeda 1s)</div>
+                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ &lt; D3 D2 ]---[ /T0003 ]----------[ TIM 0000 #30 ]|
+|---[ T0000 ]-------------------------------------[ TIM 0001 #10 ]|
+|---[ T0001 ]-------------------------------------[ TIM 0002 #30 ]|
+|---[ T0002 ]-------------------------------------[ TIM 0003 #10 ]|</pre>
+                                        </div>
+                                        <!-- Rung 7 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 7 — Output Motor CW (100.00) &amp; CCW (100.01) + Interlock</div>
+                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ &lt; D3 D2 ]---[ /T0000 ]---[ /100.01 ]---( 100.00 )  Motor CW
+|---[ W0.01 ]---[  T0001  ]---[ /T0002 ]---[ /100.00 ]---( 100.01 )  Motor CCW</pre>
+                                        </div>
+                                        <!-- Rung 8 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 8 — Hitung Jumlah Putaran Bolak-Balik Selesai</div>
+                                            <pre class="whitespace-pre">|---[ T0003 ]-------------------------------------[ @++ D3 ]---|</pre>
+                                        </div>
+                                        <!-- Rung 9 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 9 — Deteksi Selesai &amp; Reset Data Akhir</div>
+                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ = D3 D2 ]----+---------------------( W0.02 )--|
+|                              +-------------------[ @MOV &amp;0 D0 ]|
+|                              +-------------------[ @MOV &amp;0 D1 ]|
+|                              +-------------------[ @MOV &amp;0 D3 ]|</pre>
+                                        </div>
+                                        <!-- Rung 10 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 10 — Lampu Indikator Gangguan (EMG Kedip 1s / OL Menyala Terus)</div>
+                                            <pre class="whitespace-pre">|--+--[ 0.04 ]---[ P_1s ]--+-------------------------( 100.03 )--|
+|  +--[ 0.05 ]-------------+                                     |</pre>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -3528,6 +3862,22 @@
                 p7.dir = 'STOP';
             }
             p7UpdateUI();
+        }
+
+        function switchP7IoTab(tab) {
+            const tabs = ['in', 'out', 'mem', 'algo', 'ld'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`p7-io-tab-${t}`);
+                const content = document.getElementById(`p7-io-content-${t}`);
+                if (!btn || !content) return;
+                if (t === tab) {
+                    btn.className = 'px-3 py-1.5 rounded-md bg-violet-600 text-white shadow-sm transition';
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-3 py-1.5 rounded-md text-slate-600 hover:text-slate-900 transition';
+                    content.classList.add('hidden');
+                }
+            });
         }
 
         p7UpdateUI();
