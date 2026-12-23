@@ -2459,33 +2459,36 @@
 
                                 <!-- Tabel Ringkasan Pemetaan Alamat Ladder -->
                                 <div class="bg-white border border-slate-300 rounded-xl overflow-hidden">
-                                    <div class="bg-slate-800 text-white px-4 py-2 text-xs font-bold">1. Pemetaan Alamat (I/O &amp; Memori)</div>
+                                    <div class="bg-slate-800 text-white px-4 py-2 text-xs font-bold">1. Tabel Pemetaan Alamat (I/O &amp; Memori)</div>
                                     <div class="overflow-x-auto">
                                         <table class="w-full text-left border-collapse text-[11px] sm:text-xs">
                                             <thead>
                                                 <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase">
                                                     <th class="py-2 px-3 font-semibold">Kategori</th>
                                                     <th class="py-2 px-3 font-semibold">Alamat</th>
-                                                    <th class="py-2 px-3 font-semibold">Keterangan</th>
+                                                    <th class="py-2 px-3 font-semibold">Fungsi</th>
                                                 </tr>
                                             </thead>
                                             <tbody class="divide-y divide-slate-100 text-slate-700 font-mono">
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.00</td><td class="py-1.5 px-3 font-sans">Tombol ISI Cairan A</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.01</td><td class="py-1.5 px-3 font-sans">Tombol ISI Cairan B</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.00</td><td class="py-1.5 px-3 font-sans">Tombol A (Isi Cairan A / Keluar Cat 1L)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.01</td><td class="py-1.5 px-3 font-sans">Tombol B (Isi Cairan B / Keluar Cat 1L)</td></tr>
                                                 <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.02</td><td class="py-1.5 px-3 font-sans">Tombol START Proses</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.03</td><td class="py-1.5 px-3 font-sans">Tombol RESET Takaran (jika salah input)</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.04</td><td class="py-1.5 px-3 font-sans">Tombol EMERGENCY (NC di panel / sesuai wiring)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.03</td><td class="py-1.5 px-3 font-sans">Tombol RESET Takaran (jika salah input awal)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.04</td><td class="py-1.5 px-3 font-sans">Tombol EMERGENCY</td></tr>
                                                 <tr><td class="py-1.5 px-3 font-sans font-bold text-sky-700">Input</td><td class="py-1.5 px-3 font-bold">0.05</td><td class="py-1.5 px-3 font-sans">Kontak OVERLOAD (TOR)</td></tr>
                                                 <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.00</td><td class="py-1.5 px-3 font-sans">Motor Pengaduk CW (Putar Kanan)</td></tr>
                                                 <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.01</td><td class="py-1.5 px-3 font-sans">Motor Pengaduk CCW (Putar Kiri)</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.02</td><td class="py-1.5 px-3 font-sans">Katup OUT (Kuras Tangki)</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.03</td><td class="py-1.5 px-3 font-sans">Lampu Indikator Gangguan</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.02</td><td class="py-1.5 px-3 font-sans">Katup OUT (Kuras Cat Campuran)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-emerald-700">Output</td><td class="py-1.5 px-3 font-bold">100.03</td><td class="py-1.5 px-3 font-sans">Lampu Indikator Gangguan (Emergency / Overload)</td></tr>
                                                 <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.00</td><td class="py-1.5 px-3 font-sans">Flag Syarat Terpenuhi (2:3 &amp; &le; 30 L)</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.01</td><td class="py-1.5 px-3 font-sans">Status Sistem Jalan (Run Latch)</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.02</td><td class="py-1.5 px-3 font-sans">Status Proses Aduk Selesai</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D0 / D1</td><td class="py-1.5 px-3 font-sans">Jumlah Cairan A (liter) / Cairan B (liter)</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D2 / D3</td><td class="py-1.5 px-3 font-sans">Total Cairan (A+B) / Hitungan Putaran Bolak-Balik</td></tr>
-                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D10 / D11</td><td class="py-1.5 px-3 font-sans">Memori bantu perkalian perbandingan (3A &amp; 2B)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.01</td><td class="py-1.5 px-3 font-sans">Status Sistem Mengaduk (Run Latch)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-violet-700">Work Bit</td><td class="py-1.5 px-3 font-bold">W0.02</td><td class="py-1.5 px-3 font-sans">Status Selesai Mix / Mode Keluar Cat (Latch)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D0</td><td class="py-1.5 px-3 font-sans">Jumlah Cairan A (liter)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D1</td><td class="py-1.5 px-3 font-sans">Jumlah Cairan B (liter)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D2</td><td class="py-1.5 px-3 font-sans">Total Cairan (A + B)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D3</td><td class="py-1.5 px-3 font-sans">Hitungan Putaran Bolak-Balik Berjalan</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D4</td><td class="py-1.5 px-3 font-sans">Sisa Cat Campuran di Tangki (liter)</td></tr>
+                                                <tr><td class="py-1.5 px-3 font-sans font-bold text-amber-700">Data Mem</td><td class="py-1.5 px-3 font-bold">D10 / D11</td><td class="py-1.5 px-3 font-sans">Memori bantu perkalian silang</td></tr>
                                             </tbody>
                                         </table>
                                     </div>
@@ -2494,78 +2497,102 @@
                                 <!-- Visual Rung Ladder Diagram (CX-Programmer Style) -->
                                 <div class="bg-white border-2 border-slate-400 rounded-xl overflow-hidden shadow-inner">
                                     <div class="bg-[#0b3d91] text-white px-4 py-2 text-xs font-bold flex items-center justify-between">
-                                        <span>CX-Programmer — [Section1 : Ladder Diagram Program 7]</span>
+                                        <span>CX-Programmer — [Section1 : Ladder Diagram Program 7 (Rung 0 – Rung 12)]</span>
                                         <span class="font-mono text-[10px] bg-white/20 px-2 py-0.5 rounded">CP1L</span>
                                     </div>
                                     <div class="p-3 sm:p-4 overflow-x-auto bg-white font-mono text-[11px] leading-snug text-slate-900 space-y-3">
+                                        <div class="text-[11px] font-sans font-bold text-violet-800 uppercase tracking-wide pt-1">Bagian 1: Input Takaran &amp; Pengeluaran Cat</div>
                                         <!-- Rung 0 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 0 — Isi Cairan A (+1 Liter, Rising Edge @)</div>
-                                            <pre class="whitespace-pre">|---[ 0.00 ]---[ /W0.01 ]-------------------------[ @++ D0 ]---|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 0 — Fungsi Ganda Tombol A (Isi A / Keluar 1L)</div>
+                                            <pre class="whitespace-pre">|---[ 0.00 ]---[ /W0.01 ]---[ /W0.02 ]---------------------[ @++ D0 ]---|  (Isi A)
+|---[ 0.00 ]---[  W0.02 ]---[ &gt; D4 &amp;0 ]--------------------[ @-- D4 ]---|  (Keluar 1L)</pre>
                                         </div>
                                         <!-- Rung 1 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 1 — Isi Cairan B (+1 Liter, Rising Edge @)</div>
-                                            <pre class="whitespace-pre">|---[ 0.01 ]---[ /W0.01 ]-------------------------[ @++ D1 ]---|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 1 — Fungsi Ganda Tombol B (Isi B / Keluar 1L)</div>
+                                            <pre class="whitespace-pre">|---[ 0.01 ]---[ /W0.01 ]---[ /W0.02 ]---------------------[ @++ D1 ]---|  (Isi B)
+|---[ 0.01 ]---[  W0.02 ]---[ &gt; D4 &amp;0 ]--------------------[ @-- D4 ]---|  (Keluar 1L)</pre>
                                         </div>
                                         <!-- Rung 2 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 2 — Reset Takaran Awal (Saat Tidak Mengaduk)</div>
-                                            <pre class="whitespace-pre">|---[ 0.03 ]---[ /W0.01 ]---+---------------------[ MOV &amp;0 D0 ]|
-|                           +---------------------[ MOV &amp;0 D1 ]|
-|                           +---------------------[ MOV &amp;0 D3 ]|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 2 — Reset Takaran Awal</div>
+                                            <pre class="whitespace-pre">|---[ 0.03 ]---[ /W0.01 ]---[ /W0.02 ]---+-----------------[ MOV &amp;0 D0 ]|
+|                                        +-----------------[ MOV &amp;0 D1 ]|
+|                                        +-----------------[ MOV &amp;0 D3 ]|</pre>
                                         </div>
+
+                                        <div class="text-[11px] font-sans font-bold text-violet-800 uppercase tracking-wide pt-2">Bagian 2: Matematika &amp; Validasi (2:3 dan &le; 30 Liter)</div>
                                         <!-- Rung 3 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 3 — Hitung Total &amp; Perkalian Silang (Real-Time)</div>
-                                            <pre class="whitespace-pre">|---[ P_On ]---+----------------------------------[ + D0 D1 D2 ]|
-|              +----------------------------------[ * D0 &amp;3 D10]|
-|              +----------------------------------[ * D1 &amp;2 D11]|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 3 — Hitung Total &amp; Perkalian Silang</div>
+                                            <pre class="whitespace-pre">|---[ P_On ]---+-------------------------------------------[ + D0 D1 D2 ]|  (Total cairan)
+|              +-------------------------------------------[ * D0 &amp;3 D10]|  (3 &times; A)
+|              +-------------------------------------------[ * D1 &amp;2 D11]|  (2 &times; B)</pre>
                                         </div>
                                         <!-- Rung 4 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 4 — Cek Syarat Siap Operasi (2:3 &amp; &le; 30 L)</div>
-                                            <pre class="whitespace-pre">|---[ &gt; D2 &amp;0 ]---[ &lt;= D2 &amp;30 ]---[ = D10 D11 ]-----( W0.00 )--|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 4 — Cek Syarat Siap Operasi</div>
+                                            <pre class="whitespace-pre">|---[ &gt; D2 &amp;0 ]---[ &lt;= D2 &amp;30 ]---[ = D10 D11 ]--------------( W0.00 )--|</pre>
                                         </div>
+
+                                        <div class="text-[11px] font-sans font-bold text-violet-800 uppercase tracking-wide pt-2">Bagian 3: Kontrol Start, Emergency, &amp; Overload</div>
                                         <!-- Rung 5 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 5 — Start, Self-Holding, Emergency &amp; Overload (Resume-Safe)</div>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 5 — Kontrol Jalan Pengaduk</div>
                                             <pre class="whitespace-pre">|--+--[ 0.02 ]---[ W0.00 ]--+---[ /0.04 ]---[ /0.05 ]---[ /W0.02 ]---( W0.01 )--|
-|  +--[ W0.01 ]-------------+                                                    |
-|  *Catatan: Jika E-Stop fisik NC membuka saat ditekan, ganti /0.04 -&gt; 0.04.     |</pre>
+|  +--[ W0.01 ]-------------+     EMG         OL        Auto-Stop    Run Latch</pre>
                                         </div>
+
+                                        <div class="text-[11px] font-sans font-bold text-violet-800 uppercase tracking-wide pt-2">Bagian 4: Siklus Motor Bolak-Balik (CW – CCW)</div>
                                         <!-- Rung 6 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 6 — Timer Siklus Bolak-Balik (CW 3s → Jeda 1s → CCW 3s → Jeda 1s)</div>
-                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ &lt; D3 D2 ]---[ /T0003 ]----------[ TIM 0000 #30 ]|
-|---[ T0000 ]-------------------------------------[ TIM 0001 #10 ]|
-|---[ T0001 ]-------------------------------------[ TIM 0002 #30 ]|
-|---[ T0002 ]-------------------------------------[ TIM 0003 #10 ]|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 6 — Timer Siklus 1 Putaran</div>
+                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ &lt; D3 D2 ]---[ /T0003 ]-------------------[ TIM 0000 #30 ]|  (CW 3 dtk)
+|---[ T0000 ]----------------------------------------------[ TIM 0001 #10 ]|  (Jeda 1 dtk)
+|---[ T0001 ]----------------------------------------------[ TIM 0002 #30 ]|  (CCW 3 dtk)
+|---[ T0002 ]----------------------------------------------[ TIM 0003 #10 ]|  (Jeda 1 dtk)</pre>
                                         </div>
                                         <!-- Rung 7 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 7 — Output Motor CW (100.00) &amp; CCW (100.01) + Interlock</div>
-                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ &lt; D3 D2 ]---[ /T0000 ]---[ /100.01 ]---( 100.00 )  Motor CW
-|---[ W0.01 ]---[  T0001  ]---[ /T0002 ]---[ /100.00 ]---( 100.01 )  Motor CCW</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 7 — Output Motor CW &amp; CCW</div>
+                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ &lt; D3 D2 ]---[ /T0000 ]---[ /100.01 ]-----( 100.00 )---|  (CW)
+|---[ W0.01 ]---[  T0001  ]---[ /T0002 ]---[ /100.00 ]-----( 100.01 )---|  (CCW)</pre>
                                         </div>
                                         <!-- Rung 8 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 8 — Hitung Jumlah Putaran Bolak-Balik Selesai</div>
-                                            <pre class="whitespace-pre">|---[ T0003 ]-------------------------------------[ @++ D3 ]---|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 8 — Hitung Putaran Selesai</div>
+                                            <pre class="whitespace-pre">|---[ T0003 ]----------------------------------------------[ @++ D3 ]---|</pre>
                                         </div>
+
+                                        <div class="text-[11px] font-sans font-bold text-violet-800 uppercase tracking-wide pt-2">Bagian 5: Selesai Mix, Pengeluaran Cat, &amp; Reset Siklus</div>
                                         <!-- Rung 9 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 9 — Deteksi Selesai &amp; Reset Data Akhir</div>
-                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ = D3 D2 ]----+---------------------( W0.02 )--|
-|                              +-------------------[ @MOV &amp;0 D0 ]|
-|                              +-------------------[ @MOV &amp;0 D1 ]|
-|                              +-------------------[ @MOV &amp;0 D3 ]|</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 9 — Selesai Mix &amp; Pindah ke Mode Keluar</div>
+                                            <pre class="whitespace-pre">|---[ W0.01 ]---[ = D3 D2 ]---+----------------------------[ @MOV D2 D4 ]|
+|                             +----------------------------[ SET W0.02  ]|</pre>
                                         </div>
                                         <!-- Rung 10 -->
-                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1 bg-slate-50/70 min-w-[540px]">
-                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 10 — Lampu Indikator Gangguan (EMG Kedip 1s / OL Menyala Terus)</div>
-                                            <pre class="whitespace-pre">|--+--[ 0.04 ]---[ P_1s ]--+-------------------------( 100.03 )--|
-|  +--[ 0.05 ]-------------+                                     |</pre>
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 10 — Aktifkan Katup OUT saat Pengeluaran</div>
+                                            <pre class="whitespace-pre">|--+--[ 0.00 ]--+---[ W0.02 ]---[ &gt; D4 &amp;0 ]----------------( 100.02 )---|  (Katup OUT)
+|  +--[ 0.01 ]--+                                                        |</pre>
+                                        </div>
+                                        <!-- Rung 11 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 11 — Reset Otomatis Saat Cat Habis (D4 = 0)</div>
+                                            <pre class="whitespace-pre">|---[ W0.02 ]---[ = D4 &amp;0 ]---+----------------------------[ MOV &amp;0 D0 ]|
+|                             +----------------------------[ MOV &amp;0 D1 ]|
+|                             +----------------------------[ MOV &amp;0 D3 ]|
+|                             +----------------------------[ RSET W0.02]|</pre>
+                                        </div>
+
+                                        <div class="text-[11px] font-sans font-bold text-violet-800 uppercase tracking-wide pt-2">Bagian 6: Lampu Indikator Gangguan</div>
+                                        <!-- Rung 12 -->
+                                        <div class="border-l-4 border-r-4 border-slate-800 pl-3 pr-3 py-1.5 bg-slate-50/70 min-w-[600px]">
+                                            <div class="text-[10px] text-slate-500 font-sans font-bold mb-1">Rung 12 — Indikator Emergency (Kedip) &amp; Overload (Nyala Terus)</div>
+                                            <pre class="whitespace-pre">|--+--[ 0.04 ]---[ P_1s ]--+-------------------------------( 100.03 )---|  (Lampu Fault)
+|  +--[ 0.05 ]-------------+                                             |</pre>
                                         </div>
                                     </div>
                                 </div>
